@@ -21,13 +21,13 @@ nav:
 
       - Reinforced Concrete Cross Sections:
         - guides/examples/reinforced_concrete_sections/index.md
-        - Circular: guides/examples/reinforced_concrete_sections/circular_reinforced_concrete_cross_section.ipynb
-        - Circular (Custom): guides/examples/reinforced_concrete_sections/circular_custom_reinforced_concrete_cross_section.ipynb
-        - Rectangular: guides/examples/reinforced_concrete_sections/rectangular_reinforced_concrete_cross_section.ipynb
-        - Rectangular (Custom): guides/examples/reinforced_concrete_sections/rectangular_custom_reinforced_concrete_cross_section.ipynb
+        - Circular: guides/examples/reinforced_concrete_sections/circular_reinforced_concrete_cross_section.md
+        - Circular (Custom): guides/examples/reinforced_concrete_sections/circular_custom_reinforced_concrete_cross_section.md
+        - Rectangular: guides/examples/reinforced_concrete_sections/rectangular_reinforced_concrete_cross_section.md
+        - Rectangular (Custom): guides/examples/reinforced_concrete_sections/rectangular_custom_reinforced_concrete_cross_section.md
       - Other Examples:
         - guides/examples/other_examples/index.md
-        - Nominal Concrete Cover: guides/examples/other_examples/nominal_concrete_cover.ipynb
+        - Nominal Concrete Cover: guides/examples/other_examples/nominal_concrete_cover.md
     - Concepts:
       - guides/concepts/index.md
       - Library Organization: guides/concepts/library_organization.md
