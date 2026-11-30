@@ -14,8 +14,6 @@ def replace_links(readme_content: str) -> str:
     readme_content = readme_content.replace("docs/", "")
     # replace the relative links to the overview page by removing the .md extension
     readme_content = re.sub(r"/\w+\.md", lambda match: match.group(0)[:-3], readme_content)
-    # replace blueprints/code references by links to the API reference
-    readme_content = readme_content.replace('"blueprints/codes', '"API reference/codes')
     # add 'https://github.com/Blueprints-org/blueprints' prefix to file in [link](file) if file is not a URL
     return re.sub(r"\[([^\]]+)\]\((?!http)([^)]+)\)", r"[\1](https://github.com/Blueprints-org/blueprints/blob/main/\2)", readme_content)
 
