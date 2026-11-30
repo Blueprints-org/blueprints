@@ -22,4 +22,7 @@ build:
        - UV_PROJECT_ENVIRONMENT="${READTHEDOCS_VIRTUALENV_PATH}" uv sync --frozen --group docs
     build:
       html:
-        - '"${READTHEDOCS_VIRTUALENV_PATH}/bin/properdocs" build --site-dir "${READTHEDOCS_OUTPUT}/html"'
+        # Zensical has no --site-dir option, so build to the default site/ and copy it over
+        - '"${READTHEDOCS_VIRTUALENV_PATH}/bin/zensical" build'
+        - mkdir -p "${READTHEDOCS_OUTPUT}/html"
+        - cp -r site/. "${READTHEDOCS_OUTPUT}/html/"

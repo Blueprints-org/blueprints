@@ -55,7 +55,6 @@ dev = [
 docs = [
     "zensical>=0.1.4,<0.2.0",
     "pygments==2.21.0",
-    "mkdocs-git-revision-date-localized-plugin>=1.4.7,<1.7.0",
     "mkdocstrings[python]>=1.0.8,<1.1.0",
     "markdown-exec[ansi]>=1.11.0",
 ]
