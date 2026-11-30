@@ -500,7 +500,7 @@ def check() -> None:  # noqa: PLR0915
 def docs() -> None:
     """Serve documentation locally with live reload.
 
-    Starts the ProperDocs development server with live reload enabled.
+    Starts the Zensical development server, which reloads the browser when docs change.
     Documentation will be available at http://localhost:8000
 
     Notes
@@ -511,12 +511,12 @@ def docs() -> None:
     Raises
     ------
     SystemExit
-        Exits with code returned by the properdocs serve command.
+        Exits with code returned by the zensical serve command.
     """
     console.print("[bold blue]Starting documentation server...[/bold blue]")
     console.print("[bold green]Documentation available at http://localhost:8000[/bold green]")
     console.print("[bold yellow]Press Ctrl+C to stop the server[/bold yellow]")
-    run_command(["uv", "run", "properdocs", "serve", "--livereload"])
+    run_command(["uv", "run", "zensical", "serve"])
 
 
 if __name__ == "__main__":  # pragma: no cover
