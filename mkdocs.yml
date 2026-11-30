@@ -18,7 +18,7 @@ extra_javascript:
   - assets/javascripts/readthedocs.js
   - assets/javascripts/open_in_new_tab.js
 
-copyright: "2025 &copy; Blueprints"
+copyright: "2026 &copy; Blueprints"
 
 theme:
   name: material
@@ -136,3 +136,7 @@ extra:
       link: https://www.linkedin.com/company/blueprints-org
     - icon: fontawesome/brands/github
       link: https://github.com/Blueprints-org/blueprints
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/hBZBqegEzA
+    - icon: fontawesome/brands/youtube
+      link: https://www.youtube.com/@BlueprintsOrg
