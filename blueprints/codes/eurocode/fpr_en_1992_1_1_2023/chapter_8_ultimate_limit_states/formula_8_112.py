@@ -45,7 +45,7 @@ class Form8Dot112OuterControlPerimeterWithoutShearReinforcement(Formula):
             Formula (8.108), see Form8Dot108ShearResistingEffectiveDepthOuterShearReinforcement [$mm$].
         eta_c : DIMENSIONLESS
             [$\eta_c$] As defined in Formula (8.105), see
-            Form8Dot105StrengthReductionCoefficientForShearResistance [$-$].
+            Form8Dot105StrengthReductionCoefficientForPunchingShearResistance [$-$].
         """
         super().__init__()
         self.b_0_5 = b_0_5
