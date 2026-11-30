@@ -251,7 +251,7 @@ class Fig7NominalStressRange(Formula):
 class Fig7NumberOfCycles(Formula):
     r"""Class representing the number of cycles to failure [$N_R$] for an applied stress range on a standard fatigue strength curve.
 
-    This is the inverse of :class:`Fig7NominalStressRange`: given a constant-amplitude applied stress range
+    This is the inverse of :class:`Fig7NominalStressRange`: given an applied stress range
     [$\Delta\sigma_R$] (or [$\Delta\tau_R$]) and a detail category [$\Delta\sigma_C$], it returns the number of
     cycles [$N_R$] at which [$\Delta\sigma_R$] meets the characteristic fatigue strength curve (EN 1993-1-9:2005,
     Figures 7.1 - 7.2). It provides the denominator [$N_R$] of the partial damage [$n / N_R$] of a Palmgren-Miner

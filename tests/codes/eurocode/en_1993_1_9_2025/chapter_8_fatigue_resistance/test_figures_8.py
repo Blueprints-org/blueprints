@@ -1,6 +1,7 @@
 """Testing the fatigue strength curves from EN 1993-1-9:2025: Chapter 8 - Fatigue resistance (Figures 8.1 - 8.4)."""
 
 import math
+from collections.abc import Callable
 
 import pytest
 
@@ -8,9 +9,9 @@ from blueprints.codes.eurocode.en_1993_1_9_2025 import EN_1993_1_9_2025
 from blueprints.codes.eurocode.en_1993_1_9_2025.chapter_8_fatigue_resistance.figures_8 import (
     FatigueStrengthCurve,
     Fig8ConstantAmplitudeFatigueLimit,
-    Fig8CutOffLimit,
     Fig8NominalStressRange,
     Fig8NumberOfCycles,
+    Fig8VariableAmplitudeFatigueLimit,
     StressType,
 )
 from blueprints.type_alias import DIMENSIONLESS
@@ -36,7 +37,7 @@ class TestFatigueStrengthCurve:
                 9.0,
                 1e8,
             ),
-            (FatigueStrengthCurve.FIG_8_4, StressType.SHEAR, "Constructional details subject to shear stress (Figure 8.4)", 5.0, 1e8, None, None),
+            (FatigueStrengthCurve.FIG_8_4, StressType.SHEAR, "Constructional details subject to shear stress (Figure 8.4)", 5.0, 1e8, None, 1e8),
         ],
     )
     def test_member_constants(
@@ -47,7 +48,7 @@ class TestFatigueStrengthCurve:
         m1: float,
         n_d: float,
         m2: float | None,
-        n_l: float | None,
+        n_l: float,
     ) -> None:
         """Test that every curve member carries the geometry of its figure, and the shared reference point N_C."""
         assert curve.stress_type is stress_type
@@ -69,9 +70,9 @@ class TestFatigueStrengthCurve:
             (FatigueStrengthCurve.FIG_8_4, False),
         ],
     )
-    def test_has_cutoff_segment(self, curve: FatigueStrengthCurve, expected: bool) -> None:
-        """Test that only the shear curve (Figure 8.4) has no separate cut-off branch."""
-        assert curve.has_cutoff_segment is expected
+    def test_has_second_branch(self, curve: FatigueStrengthCurve, expected: bool) -> None:
+        """Test that only the shear curve (Figure 8.4) has no second branch."""
+        assert curve.has_second_branch is expected
 
 
 class TestFig8ConstantAmplitudeFatigueLimit:
@@ -83,7 +84,7 @@ class TestFig8ConstantAmplitudeFatigueLimit:
             (FatigueStrengthCurve.FIG_8_1A, 160.0, 1.000),
             (FatigueStrengthCurve.FIG_8_1B, 160.0, 1.000),
             (FatigueStrengthCurve.FIG_8_2A, 160.0, 0.737),
-            (FatigueStrengthCurve.FIG_8_2B, 160.0, 0.585),
+            (FatigueStrengthCurve.FIG_8_2B, 63.0, 0.585),
             (FatigueStrengthCurve.FIG_8_3, 160.0, 0.725),
             (FatigueStrengthCurve.FIG_8_4, 100.0, 0.457),  # shear curve: the shear fatigue limit Δτ_D
         ],
@@ -141,8 +142,8 @@ class TestFig8ConstantAmplitudeFatigueLimit:
         assert actual[representation] == expected, f"{representation} representation failed."
 
 
-class TestFig8CutOffLimit:
-    r"""Validation for the cut-off limit [$\Delta\sigma_L$] from EN 1993-1-9:2025."""
+class TestFig8VariableAmplitudeFatigueLimit:
+    r"""Validation for the variable amplitude fatigue limit [$\Delta\sigma_L$] from EN 1993-1-9:2025."""
 
     @pytest.mark.parametrize(
         ("curve", "delta_sigma_c", "l_over_c"),
@@ -150,33 +151,36 @@ class TestFig8CutOffLimit:
             (FatigueStrengthCurve.FIG_8_1A, 160.0, 0.647),
             (FatigueStrengthCurve.FIG_8_1B, 160.0, 0.457),
             (FatigueStrengthCurve.FIG_8_2A, 160.0, 0.405),
-            (FatigueStrengthCurve.FIG_8_2B, 160.0, 0.369),
+            (FatigueStrengthCurve.FIG_8_2B, 63.0, 0.369),
             (FatigueStrengthCurve.FIG_8_3, 160.0, 0.561),
+            (FatigueStrengthCurve.FIG_8_4, 100.0, 0.457),  # shear curve: Δτ_L = Δτ_D, Table 8.2
         ],
     )
     def test_evaluation(self, curve: FatigueStrengthCurve, delta_sigma_c: float, l_over_c: float) -> None:
-        """Test Δσ_L against the published factors for the curves that have a separate cut-off branch."""
-        delta_sigma_l = Fig8CutOffLimit(delta_sigma_c=delta_sigma_c, curve=curve)
+        """Test Δσ_L against the published factors of Figures 8.1 - 8.4."""
+        delta_sigma_l = Fig8VariableAmplitudeFatigueLimit(delta_sigma_c=delta_sigma_c, curve=curve)
 
         assert float(delta_sigma_l) == pytest.approx(expected=delta_sigma_c * l_over_c, rel=1e-3)
 
-    def test_raise_error_for_shear_curve_without_cutoff(self) -> None:
-        """The shear curve (Figure 8.4) has no separate cut-off branch, so the cut-off limit is undefined."""
-        with pytest.raises(ValueError, match="no separate cut-off limit"):
-            Fig8CutOffLimit(delta_sigma_c=100.0, curve=FatigueStrengthCurve.FIG_8_4)
+    def test_shear_curve_equals_constant_amplitude_fatigue_limit(self) -> None:
+        """The shear curve (Figure 8.4) has N_D = N_L, so Δτ_L equals Δτ_D (Table 8.2)."""
+        delta_tau_l = Fig8VariableAmplitudeFatigueLimit(delta_sigma_c=100.0, curve=FatigueStrengthCurve.FIG_8_4)
+        delta_tau_d = Fig8ConstantAmplitudeFatigueLimit(delta_sigma_c=100.0, curve=FatigueStrengthCurve.FIG_8_4)
+
+        assert float(delta_tau_l) == pytest.approx(expected=float(delta_tau_d), rel=1e-9)
 
     def test_label_and_source_document(self) -> None:
         """Test the metadata fields."""
-        delta_sigma_l = Fig8CutOffLimit(delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_8_2A)
+        delta_sigma_l = Fig8VariableAmplitudeFatigueLimit(delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_8_2A)
 
-        assert delta_sigma_l.label == "Figures 8.1-8.4 (cut-off limit)"
+        assert delta_sigma_l.label == "Figures 8.1-8.4 (variable amplitude fatigue limit)"
         assert delta_sigma_l.source_document == EN_1993_1_9_2025
 
     @pytest.mark.parametrize("delta_sigma_c", [0.0, -160.0])
     def test_raise_error_if_delta_sigma_c_not_positive(self, delta_sigma_c: float) -> None:
         """Test that a LessOrEqualToZeroError is raised for a non-positive detail category."""
         with pytest.raises(LessOrEqualToZeroError):
-            Fig8CutOffLimit(delta_sigma_c=delta_sigma_c, curve=FatigueStrengthCurve.FIG_8_2A)
+            Fig8VariableAmplitudeFatigueLimit(delta_sigma_c=delta_sigma_c, curve=FatigueStrengthCurve.FIG_8_2A)
 
     @pytest.mark.parametrize(
         ("representation", "expected"),
@@ -193,7 +197,7 @@ class TestFig8CutOffLimit:
     )
     def test_latex(self, representation: str, expected: str) -> None:
         """Test the latex representation, read along the second branch from the constant amplitude fatigue limit."""
-        latex = Fig8CutOffLimit(delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_8_2A).latex()
+        latex = Fig8VariableAmplitudeFatigueLimit(delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_8_2A).latex()
 
         actual = {"complete": latex.complete, "short": latex.short}
 
@@ -213,7 +217,7 @@ class TestFig8NominalStressRange:
             (FatigueStrengthCurve.FIG_8_2A, 160.0, 1e8, 64.75411),  # N_L boundary -> Δσ_L
             (FatigueStrengthCurve.FIG_8_2A, 160.0, 5e8, 64.75411),  # cut-off, N > N_L -> Δσ_L (constant)
             (FatigueStrengthCurve.FIG_8_1A, 160.0, 1e8, 103.59661),  # slope m2 = 9, N_L boundary -> Δσ_L = 0.647·Δσ_C
-            (FatigueStrengthCurve.FIG_8_2B, 160.0, 1e8, 59.03777),  # N_D = 1e7, second branch down to Δσ_L = 0.369·Δσ_C
+            (FatigueStrengthCurve.FIG_8_2B, 63.0, 1e8, 23.24612),  # N_D = 1e7, second branch down to Δσ_L = 0.369·Δσ_C
             (FatigueStrengthCurve.FIG_8_3, 160.0, 1e8, 89.78729),  # slope m1 = 5, m2 = 9 -> Δσ_L = 0.561·Δσ_C
             (FatigueStrengthCurve.FIG_8_4, 100.0, 1e6, 114.86984),  # shear, first branch
             (FatigueStrengthCurve.FIG_8_4, 100.0, 2e8, 45.73051),  # shear, beyond N_D -> Δτ_D (constant)
@@ -294,7 +298,7 @@ class TestFig8NominalStressRange:
                 2e8,
                 "complete",
                 (
-                    r"\Delta\tau_{R} = \Delta\tau_{C} \left( \frac{N_{C}}{N_{D}} \right)^{1 / m_{1}} = "
+                    r"\Delta\tau_{R} = \Delta\tau_{C} \left( \frac{N_{C}}{N_{L}} \right)^{1 / m_{1}} = "
                     r"100.000 \left( \frac{2.0 \cdot 10^{6}}{1.0 \cdot 10^{8}} \right)^{1 / 5} = 45.731 \ MPa"
                 ),
             ),
@@ -512,3 +516,42 @@ class TestFig8NumberOfCycles:
         actual = {"complete": latex.complete, "short": latex.short}
 
         assert actual[representation] == expected, f"{representation} representation failed."
+
+
+class TestDetailCategoryAgainstCurve:
+    """Figure 8.2a applies to detail category 71 and above, Figure 8.2b to detail categories below 71."""
+
+    @pytest.mark.parametrize(
+        "make",
+        [
+            lambda c, curve: Fig8ConstantAmplitudeFatigueLimit(delta_sigma_c=c, curve=curve),
+            lambda c, curve: Fig8VariableAmplitudeFatigueLimit(delta_sigma_c=c, curve=curve),
+            lambda c, curve: Fig8NominalStressRange(delta_sigma_c=c, curve=curve, n_cycles=1e6),
+            lambda c, curve: Fig8NumberOfCycles(delta_sigma_r=50.0, delta_sigma_c=c, curve=curve),
+        ],
+    )
+    @pytest.mark.parametrize(
+        ("curve", "delta_sigma_c", "match"),
+        [
+            (FatigueStrengthCurve.FIG_8_2A, 63.0, "Figure 8.2a does not apply"),
+            (FatigueStrengthCurve.FIG_8_2B, 71.0, "Figure 8.2b does not apply"),
+        ],
+    )
+    def test_raise_error_if_detail_category_outside_curve(
+        self, make: Callable[[float, FatigueStrengthCurve], object], curve: FatigueStrengthCurve, delta_sigma_c: float, match: str
+    ) -> None:
+        """Test that a detail category on the wrong side of 71 raises a ValueError."""
+        with pytest.raises(ValueError, match=match):
+            make(delta_sigma_c, curve)
+
+    @pytest.mark.parametrize(
+        ("curve", "delta_sigma_c"),
+        [
+            (FatigueStrengthCurve.FIG_8_2A, 71.0),
+            (FatigueStrengthCurve.FIG_8_2B, 63.0),
+            (FatigueStrengthCurve.FIG_8_1A, 50.0),  # the other figures do not split by detail category
+        ],
+    )
+    def test_detail_category_on_its_curve_is_accepted(self, curve: FatigueStrengthCurve, delta_sigma_c: float) -> None:
+        """Test that the boundary category 71 belongs to Figure 8.2a and categories below it to Figure 8.2b."""
+        assert float(Fig8ConstantAmplitudeFatigueLimit(delta_sigma_c=delta_sigma_c, curve=curve)) > 0
