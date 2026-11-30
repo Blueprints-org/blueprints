@@ -264,7 +264,7 @@ class SubForm6Dot50SlendernessValueLambda1FromEpsilon(Formula):
         Parameters
         ----------
         epsilon : DIMENSIONLESS
-            [$\epsilon$] Coefficient depending on [$f_y$], [$\epsilon = \sqrt{235 / f_y}$] with [$f_y$] in [$N/mm^2$] [-].
+            [$\epsilon$] Coefficient depending on [$f_y$], [$\epsilon = \sqrt{235 / f_y}$] with [$f_y$] in [$N/mm^2$], dimensionless [-].
         """
         super().__init__()
         self.epsilon = epsilon
