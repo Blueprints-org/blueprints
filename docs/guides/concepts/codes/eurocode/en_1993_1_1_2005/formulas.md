@@ -82,11 +82,11 @@ Total of 108 formulas present.
 | 6.43           | :heavy_check_mark: |         | Form6Dot43LongitudinalStressClass4CrossSections                                   |        :x:         |
 | 6.44           | :heavy_check_mark: |         | Form6Dot44CombinedCompressionBendingClass4CrossSections                           |        :x:         |
 | 6.45           | :heavy_check_mark: |         | Form6Dot45ReducedYieldStrength                                                    |        :x:         |
-| 6.46           |        :x:         |         |                                                                                   |        :x:         |
-| 6.47           |        :x:         |         |                                                                                   |        :x:         |
-| 6.48           |        :x:         |         |                                                                                   |        :x:         |
-| 6.49           |        :x:         |         |                                                                                   |        :x:         |
-| 6.50           | :heavy_check_mark: |         | Form6Dot50NonDimensionalSlendernessClass1And2And3, Form6Dot50NonDimensionalSlendernessFromBucklingLengthClass1And2And3 and SubForm6Dot50SlendernessValueLambda1 |        :x:         |
+| 6.46           | :heavy_check_mark: |         | Form6Dot46BucklingResistanceOfMembersInCompression                                |        :x:         |
+| 6.47           | :heavy_check_mark: |         | Form6Dot47DesignBucklingResistanceClass1And2And3                                  |        :x:         |
+| 6.48           | :heavy_check_mark: |         | Form6Dot48DesignBucklingResistanceClass4                                          |        :x:         |
+| 6.49           | :heavy_check_mark: |         | Form6Dot49ReductionFactorForBuckling and SubForm6Dot49Phi                         |        :x:         |
+| 6.50           | :heavy_check_mark: |         | Form6Dot50NonDimensionalSlendernessClass1And2And3, Form6Dot50NonDimensionalSlendernessFromBucklingLengthClass1And2And3, SubForm6Dot50SlendernessValueLambda1 and SubForm6Dot50SlendernessValueLambda1FromEpsilon |        :x:         |
 | 6.51           | :heavy_check_mark: |         | Form6Dot51NonDimensionalSlendernessClass4 and Form6Dot51NonDimensionalSlendernessFromBucklingLengthClass4 |        :x:         |
 | 6.52           | :heavy_check_mark: |         | Form6Dot52NonDimensionalSlendernessTorsionalBucklingClass1And2And3                |        :x:         |
 | 6.53           | :heavy_check_mark: |         | Form6Dot53NonDimensionalSlendernessTorsionalBucklingClass4                        |        :x:         |
