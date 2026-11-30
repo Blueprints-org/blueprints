@@ -2,6 +2,10 @@ site_name: "Blueprints"
 site_url: !ENV READTHEDOCS_CANONICAL_URL
 repo_url: https://github.com/Blueprints-org/blueprints
 
+# README.md is included on the home page but lives outside docs/
+watch:
+  - README.md
+
 extra_css:
   - assets/stylesheets/extra.css
   - assets/stylesheets/readthedocs.css
@@ -18,6 +22,8 @@ copyright: "2025 &copy; Blueprints"
 
 theme:
   name: material
+  # Zensical defaults to its new "modern" look; "classic" keeps the Material for MkDocs look
+  variant: classic
   logo: assets/images/logo-dark-mode.png
   favicon: assets/images/favicon.ico
   custom_dir: docs/_overrides
