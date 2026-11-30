@@ -173,7 +173,7 @@ Total of 602 formulas present.
 |     8.109      | :heavy_check_mark: |         | Form8Dot109MaximumPunchingShearResistance                          |
 |     8.110      | :heavy_check_mark: |         | Form8Dot110To111CoefficientForPunchingShearReinforcingSystem       |
 |     8.111      | :heavy_check_mark: |         | Form8Dot110To111CoefficientForPunchingShearReinforcingSystem       |
-|     8.112      |        :x:         |         |                                                                    |
+|     8.112      | :heavy_check_mark: |         | Form8Dot112OuterControlPerimeterWithoutShearReinforcement          |
 |     8.113      | :heavy_check_mark: |         | Form8Dot113CompressiveStressInStrutOrCompressionField              |
 |     8.114      | :heavy_check_mark: |         | Form8Dot114CheckCompressiveStressInStrutOrCompressionField         |
 |     8.115      | :heavy_check_mark: |         | Form8Dot115To118StrengthReductionFactorCompressionFieldOrStrut     |
