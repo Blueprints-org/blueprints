@@ -44,6 +44,9 @@ The Eurocodes are a set of 10 European Standards (EN) that provide common struct
 
 **EN 1995: Design of timber structures**
 
+- **[EN 1995-1-1:2004](en_1995_1_1_2004/formulas.md)** - Design of timber structures, General rules and rules for buildings  
+  General rules for the design of timber structures including material properties, structural analysis, and member design for buildings.
+
 - **[EN 1995-1-1:2023](en_1995_1_1_2023/formulas.md)** - Design of timber structures, General rules and rules for buildings  
   General rules for the design of timber structures including material properties, structural analysis, and member design for buildings.
 

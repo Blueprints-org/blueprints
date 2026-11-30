@@ -22,6 +22,19 @@ class TestForm2Dot17DesignValueResistance:
         assert formula == pytest.approx(expected=manually_calculated_result, rel=1e-4)
 
     @pytest.mark.parametrize(
+        ("r_k", "k_mod"),
+        [
+            (0.0, 0.50),  # r_k is zero
+            (260.0, 0.0),  # k_mod is zero
+        ],
+    )
+    def test_zero_is_accepted(self, r_k: float, k_mod: float) -> None:
+        """Test that a zero resistance or modification factor gives a zero design value."""
+        formula = Form2Dot17DesignValueResistance(r_k=r_k, gamma_m=1.3, k_mod=k_mod)
+
+        assert formula == pytest.approx(expected=0.0, abs=1e-9)
+
+    @pytest.mark.parametrize(
         ("r_k", "gamma_m", "k_mod", "expected_exception"),
         [
             (-260.0, 1.3, 0.50, NegativeValueError),  # r_k is negative

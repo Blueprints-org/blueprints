@@ -11,14 +11,20 @@ class TestForm2Dot15DesignModulusElasticity:
 
     def test_evaluation(self) -> None:
         """Test the evaluation of the result."""
-        e_mean = 13000.0  # MPA
+        e_mean = 13000.0  # MPa
         gamma_m = 1.3  # [-]
 
         formula = Form2Dot15DesignModulusElasticity(e_mean=e_mean, gamma_m=gamma_m)
 
-        manually_calculated_result = 10000.0  # MPA
+        manually_calculated_result = 10000.0  # MPa
 
         assert formula == pytest.approx(expected=manually_calculated_result, rel=1e-4)
+
+    def test_zero_is_accepted(self) -> None:
+        """Test that a zero modulus of elasticity gives a zero design value."""
+        formula = Form2Dot15DesignModulusElasticity(e_mean=0.0, gamma_m=1.3)
+
+        assert formula == pytest.approx(expected=0.0, abs=1e-9)
 
     @pytest.mark.parametrize(
         ("e_mean", "gamma_m", "expected_exception"),
@@ -54,7 +60,7 @@ class TestForm2Dot15DesignModulusElasticity:
     )
     def test_latex(self, representation: str, expected: str) -> None:
         """Test the LaTeX representation of the formula."""
-        e_mean = 13000.0  # MPA
+        e_mean = 13000.0  # MPa
         gamma_m = 1.3  # [-]
 
         latex = Form2Dot15DesignModulusElasticity(e_mean=e_mean, gamma_m=gamma_m).latex()

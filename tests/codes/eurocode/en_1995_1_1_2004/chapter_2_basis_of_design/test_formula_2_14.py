@@ -11,15 +11,28 @@ class TestForm2Dot14DesignValueStrength:
 
     def test_evaluation(self) -> None:
         """Test the evaluation of the result."""
-        x_k = 26.0  # MPA
+        x_k = 26.0  # MPa
         gamma_m = 1.3  # [-]
         k_mod = 0.50  # [-]
 
         formula = Form2Dot14DesignValueStrength(x_k=x_k, gamma_m=gamma_m, k_mod=k_mod)
 
-        manually_calculated_result = 10.0  # MPA
+        manually_calculated_result = 10.0  # MPa
 
         assert formula == pytest.approx(expected=manually_calculated_result, rel=1e-4)
+
+    @pytest.mark.parametrize(
+        ("x_k", "k_mod"),
+        [
+            (0.0, 0.50),  # x_k is zero
+            (26.0, 0.0),  # k_mod is zero
+        ],
+    )
+    def test_zero_is_accepted(self, x_k: float, k_mod: float) -> None:
+        """Test that a zero strength or modification factor gives a zero design value."""
+        formula = Form2Dot14DesignValueStrength(x_k=x_k, gamma_m=1.3, k_mod=k_mod)
+
+        assert formula == pytest.approx(expected=0.0, abs=1e-9)
 
     @pytest.mark.parametrize(
         ("x_k", "gamma_m", "k_mod", "expected_exception"),
@@ -57,7 +70,7 @@ class TestForm2Dot14DesignValueStrength:
     )
     def test_latex(self, representation: str, expected: str) -> None:
         """Test the LaTeX representation of the formula."""
-        x_k = 26.0  # MPA
+        x_k = 26.0  # MPa
         gamma_m = 1.3  # [-]
         k_mod = 0.50  # [-]
 
