@@ -23,7 +23,7 @@ class Form9Dot11MinimumShearReinforcement(Formula):
         f_ck: MPA,
         f_yk: MPA,
     ) -> None:
-        r"""[$$A_{sw,min}$$] Minimum shear reinforcement [$$mm^2$$].
+        r"""[$A_{sw,min}$] Minimum shear reinforcement [$mm^2$].
 
         The spirit of the equation is to calculate the shear reinforcement area. The formula is converted such that
         it actually does that, as opposed to the presentation in the Eurocode which only checks if the area is sufficient
@@ -34,15 +34,15 @@ class Form9Dot11MinimumShearReinforcement(Formula):
         Parameters
         ----------
         alpha : DEG
-            [$$\alpha$$] Angle between the shear reinforcement and the main steel [$$^\circ$$].
+            [$\alpha$] Angle between the shear reinforcement and the main steel [$^\circ$].
         s_r : MM
-            [$$s_r$$] Spacing of shear links in the radial direction [$$mm$$].
+            [$s_r$] Spacing of shear links in the radial direction [$mm$].
         s_t : MM
-            [$$s_t$$] Spacing of shear links in the tangential direction [$$mm$$].
+            [$s_t$] Spacing of shear links in the tangential direction [$mm$].
         f_ck : MPA
-            [$$f_{ck}$$] Characteristic compressive strength of concrete [$$MPa$$].
+            [$f_{ck}$] Characteristic compressive strength of concrete [$MPa$].
         f_yk : MPA
-            [$$f_{yk}$$] Characteristic yield strength of reinforcement [$$MPa$$].
+            [$f_{yk}$] Characteristic yield strength of reinforcement [$MPa$].
         """
         super().__init__()
         self.alpha = alpha

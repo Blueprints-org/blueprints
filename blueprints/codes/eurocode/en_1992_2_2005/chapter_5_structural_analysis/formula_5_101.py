@@ -10,7 +10,7 @@ from blueprints.validations import raise_if_less_or_equal_to_zero, raise_if_nega
 
 
 class Form5Dot101Imperfections(Formula):
-    r"""Class representing formula 5.101 for the calculation of initial inclination imperfections, [$$\Theta_i$$]."""
+    r"""Class representing formula 5.101 for the calculation of initial inclination imperfections, [$\Theta_i$]."""
 
     label = "5.101"
     source_document = EN_1992_2_2005
@@ -20,19 +20,19 @@ class Form5Dot101Imperfections(Formula):
         theta_0: DIMENSIONLESS,
         alpha_h: DIMENSIONLESS,
     ) -> None:
-        r"""[$$\Theta_i$$] Initial inclination imperfections, [$$\Theta_i$$], is a ratio between height
-        and inclination of the member [$$-$$].
+        r"""[$\Theta_i$] Initial inclination imperfections, [$\Theta_i$], is a ratio between height
+        and inclination of the member [$-$].
 
         EN 1992-2:2005 art.5.2(5) - Formula (5.101)
 
         Parameters
         ----------
         theta_0 : DIMENSIONLESS
-            [$$\Theta_0$$] Basic value [$$-$$].
-            Note: The value of [$$\Theta_0$$] for use in a Country may be found in its National Annex.
-            The recommended value is 1/200 [$$-$$].
+            [$\Theta_0$] Basic value [$-$].
+            Note: The value of [$\Theta_0$] for use in a Country may be found in its National Annex.
+            The recommended value is 1/200 [$-$].
         alpha_h : DIMENSIONLESS
-            [$$\alpha_h$$] Reduction factor for length or height [$$-$$].
+            [$\alpha_h$] Reduction factor for length or height [$-$].
             Use your own implementation of this value or use the SubForm5Dot101ReductionFactorLengthOrHeight class.
         """
         super().__init__()
@@ -61,7 +61,7 @@ class Form5Dot101Imperfections(Formula):
 
 class Form5Dot101Sub1ReductionFactorLengthOrHeight(Formula):
     r"""Class representing sub-formula 5.101 for the calculation of the reduction factor for length
-    or height, [$$\alpha_h$$].
+    or height, [$\alpha_h$].
     """
 
     label = "5.101"
@@ -71,16 +71,16 @@ class Form5Dot101Sub1ReductionFactorLengthOrHeight(Formula):
         self,
         length: M,
     ) -> None:
-        r"""[$$\alpha_h$$] Reduction factor for length or height [$$-$$].
+        r"""[$\alpha_h$] Reduction factor for length or height [$-$].
 
-        The calculated value of [$$\alpha_h$$] is below 1.0.
+        The calculated value of [$\alpha_h$] is below 1.0.
 
         NEN-EN 1992-2+C2:2005 art.5.2(105) - Formula (5.101)
 
         Parameters
         ----------
         length : M
-            [$$length$$] Length or height [$$m$$].
+            [$length$] Length or height [$m$].
         """
         super().__init__()
         self.length = length
