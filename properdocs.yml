@@ -12,6 +12,7 @@ extra_javascript:
   - https://unpkg.com/katex@0/dist/katex.min.js
   - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
   - assets/javascripts/readthedocs.js
+  - assets/javascripts/open_in_new_tab.js
 
 copyright: "2025 &copy; Blueprints"
 
@@ -66,7 +67,6 @@ theme:
 
 plugins:
   - search
-  - open-in-new-tab
   - markdown-exec # https://pawamoy.github.io/markdown-exec/
   - api-autonav:
       modules: [blueprints]
