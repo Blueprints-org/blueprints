@@ -27,6 +27,12 @@ class Form8Dot112OuterControlPerimeterWithoutShearReinforcement(Formula):
 
         FprEN 1992-1-1:2023 (E) art. 8.4.4(7) - Formula (8.112)
 
+        By Figure 8.24, [$b_{0,5,out}$] lies outside [$b_{0,5}$], so the result is only meaningful when
+        [$d_v / (d_{v,out} \cdot \eta_c) \geq 1$]. Within the scope of 8.4.4 this holds: [$d_{v,out} < d_v$] by
+        Formula (8.108), and [$\eta_c < 1$] because shear reinforcement is only required where
+        [$\tau_{Ed} > \tau_{Rd,c}$]. This is not checked here; a result smaller than [$b_{0,5}$] means the formula is
+        applied outside its scope.
+
         Parameters
         ----------
         b_0_5 : MM
