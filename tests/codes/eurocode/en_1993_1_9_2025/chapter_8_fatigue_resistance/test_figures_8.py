@@ -1,7 +1,6 @@
 """Testing the fatigue strength curves from EN 1993-1-9:2025: Chapter 8 - Fatigue resistance (Figures 8.1 - 8.4)."""
 
 import math
-from collections.abc import Callable
 
 import pytest
 
@@ -12,6 +11,7 @@ from blueprints.codes.eurocode.en_1993_1_9_2025.chapter_8_fatigue_resistance.fig
     Fig8NominalStressRange,
     Fig8NumberOfCycles,
     Fig8VariableAmplitudeFatigueLimit,
+    LoadingType,
     StressType,
 )
 from blueprints.type_alias import DIMENSIONLESS
@@ -81,11 +81,11 @@ class TestFig8ConstantAmplitudeFatigueLimit:
     @pytest.mark.parametrize(
         ("curve", "delta_sigma_c", "d_over_c"),
         [
-            (FatigueStrengthCurve.FIG_8_1A, 160.0, 1.000),
-            (FatigueStrengthCurve.FIG_8_1B, 160.0, 1.000),
+            (FatigueStrengthCurve.FIG_8_1A, 180.0, 1.000),
+            (FatigueStrengthCurve.FIG_8_1B, 71.0, 1.000),
             (FatigueStrengthCurve.FIG_8_2A, 160.0, 0.737),
             (FatigueStrengthCurve.FIG_8_2B, 63.0, 0.585),
-            (FatigueStrengthCurve.FIG_8_3, 160.0, 0.725),
+            (FatigueStrengthCurve.FIG_8_3, 90.0, 0.725),
             (FatigueStrengthCurve.FIG_8_4, 100.0, 0.457),  # shear curve: the shear fatigue limit Δτ_D
         ],
     )
@@ -148,11 +148,11 @@ class TestFig8VariableAmplitudeFatigueLimit:
     @pytest.mark.parametrize(
         ("curve", "delta_sigma_c", "l_over_c"),
         [
-            (FatigueStrengthCurve.FIG_8_1A, 160.0, 0.647),
-            (FatigueStrengthCurve.FIG_8_1B, 160.0, 0.457),
+            (FatigueStrengthCurve.FIG_8_1A, 180.0, 0.647),
+            (FatigueStrengthCurve.FIG_8_1B, 71.0, 0.457),
             (FatigueStrengthCurve.FIG_8_2A, 160.0, 0.405),
             (FatigueStrengthCurve.FIG_8_2B, 63.0, 0.369),
-            (FatigueStrengthCurve.FIG_8_3, 160.0, 0.561),
+            (FatigueStrengthCurve.FIG_8_3, 90.0, 0.561),
             (FatigueStrengthCurve.FIG_8_4, 100.0, 0.457),  # shear curve: Δτ_L = Δτ_D, Table 8.2
         ],
     )
@@ -518,40 +518,57 @@ class TestFig8NumberOfCycles:
         assert actual[representation] == expected, f"{representation} representation failed."
 
 
-class TestDetailCategoryAgainstCurve:
-    """Figure 8.2a applies to detail category 71 and above, Figure 8.2b to detail categories below 71."""
+class TestConstantAmplitudeLoading:
+    """With LoadingType.CONSTANT_AMPLITUDE the constant amplitude curve (curve a) applies: it ends at Δσ_D, without a second branch."""
 
-    @pytest.mark.parametrize(
-        "make",
-        [
-            lambda c, curve: Fig8ConstantAmplitudeFatigueLimit(delta_sigma_c=c, curve=curve),
-            lambda c, curve: Fig8VariableAmplitudeFatigueLimit(delta_sigma_c=c, curve=curve),
-            lambda c, curve: Fig8NominalStressRange(delta_sigma_c=c, curve=curve, n_cycles=1e6),
-            lambda c, curve: Fig8NumberOfCycles(delta_sigma_r=50.0, delta_sigma_c=c, curve=curve),
-        ],
-    )
-    @pytest.mark.parametrize(
-        ("curve", "delta_sigma_c", "match"),
-        [
-            (FatigueStrengthCurve.FIG_8_2A, 63.0, "Figure 8.2a does not apply"),
-            (FatigueStrengthCurve.FIG_8_2B, 71.0, "Figure 8.2b does not apply"),
-        ],
-    )
-    def test_raise_error_if_detail_category_outside_curve(
-        self, make: Callable[[float, FatigueStrengthCurve], object], curve: FatigueStrengthCurve, delta_sigma_c: float, match: str
-    ) -> None:
-        """Test that a detail category on the wrong side of 71 raises a ValueError."""
-        with pytest.raises(ValueError, match=match):
-            make(delta_sigma_c, curve)
+    def test_nominal_stress_range_stays_at_constant_amplitude_fatigue_limit(self) -> None:
+        """Beyond N_D the stress range stays at Δσ_D = 160 · (2e6 / 5e6)^(1/3) instead of following the second branch."""
+        constant = Fig8NominalStressRange(
+            delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_8_2A, n_cycles=1e8, loading=LoadingType.CONSTANT_AMPLITUDE
+        )
+        variable = Fig8NominalStressRange(delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_8_2A, n_cycles=1e8)
 
-    @pytest.mark.parametrize(
-        ("curve", "delta_sigma_c"),
-        [
-            (FatigueStrengthCurve.FIG_8_2A, 71.0),
-            (FatigueStrengthCurve.FIG_8_2B, 63.0),
-            (FatigueStrengthCurve.FIG_8_1A, 50.0),  # the other figures do not split by detail category
-        ],
-    )
-    def test_detail_category_on_its_curve_is_accepted(self, curve: FatigueStrengthCurve, delta_sigma_c: float) -> None:
-        """Test that the boundary category 71 belongs to Figure 8.2a and categories below it to Figure 8.2b."""
-        assert float(Fig8ConstantAmplitudeFatigueLimit(delta_sigma_c=delta_sigma_c, curve=curve)) > 0
+        assert float(constant) == pytest.approx(expected=117.88901, rel=1e-6)
+        assert float(variable) < float(constant)
+        assert r"\frac{N_{C}}{N_{D}}" in constant.latex().equation
+
+    def test_nominal_stress_range_unchanged_on_first_branch(self) -> None:
+        """Up to N_D both curves coincide."""
+        constant = Fig8NominalStressRange(
+            delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_8_2A, n_cycles=1e6, loading=LoadingType.CONSTANT_AMPLITUDE
+        )
+        variable = Fig8NominalStressRange(delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_8_2A, n_cycles=1e6)
+
+        assert float(constant) == pytest.approx(expected=float(variable), rel=1e-12)
+
+    def test_number_of_cycles_infinite_below_constant_amplitude_fatigue_limit(self) -> None:
+        """Below Δσ_D = 117.889 MPa the life is infinite, where the extended curve still gives a finite number of cycles."""
+        constant = Fig8NumberOfCycles(
+            delta_sigma_r=100.0, delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_8_2A, loading=LoadingType.CONSTANT_AMPLITUDE
+        )
+        variable = Fig8NumberOfCycles(delta_sigma_r=100.0, delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_8_2A)
+
+        assert math.isinf(float(constant))
+        assert math.isfinite(float(variable))
+        assert constant.detailed_result["reference_point"] == "D"
+        assert constant.detailed_result["m"] is None
+        assert constant.latex().complete == r"N_{R} = \infty"
+
+    def test_number_of_cycles_at_constant_amplitude_fatigue_limit(self) -> None:
+        """At Δσ_D itself the first branch still governs, so N_R = N_D."""
+        n_r = Fig8NumberOfCycles(
+            delta_sigma_r=117.88901, delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_8_2A, loading=LoadingType.CONSTANT_AMPLITUDE
+        )
+
+        assert float(n_r) == pytest.approx(expected=5e6, rel=1e-5)
+
+    @pytest.mark.parametrize("loading", list(LoadingType))
+    def test_shear_curve_ignores_the_flag(self, loading: LoadingType) -> None:
+        """Figure 8.4 has Δτ_D = Δτ_L, so constant and variable amplitude loading give the same curve."""
+        stress = Fig8NominalStressRange(delta_sigma_c=100.0, curve=FatigueStrengthCurve.FIG_8_4, n_cycles=1e9, loading=loading)
+        cycles = Fig8NumberOfCycles(delta_sigma_r=40.0, delta_sigma_c=100.0, curve=FatigueStrengthCurve.FIG_8_4, loading=loading)
+
+        assert float(stress) == pytest.approx(expected=45.7305, rel=1e-5)
+        assert r"\frac{N_{C}}{N_{L}}" in stress.latex().equation
+        assert math.isinf(float(cycles))
+        assert cycles.detailed_result["reference_point"] == "L"

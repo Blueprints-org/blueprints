@@ -11,6 +11,7 @@ from blueprints.codes.eurocode.en_1993_1_9_2005.chapter_7_fatigue_strength.figur
     Fig7CutOffLimit,
     Fig7NominalStressRange,
     Fig7NumberOfCycles,
+    LoadingType,
     StressType,
 )
 from blueprints.type_alias import DIMENSIONLESS
@@ -469,3 +470,59 @@ class TestFig7NumberOfCycles:
         actual = {"complete": latex.complete, "short": latex.short}
 
         assert actual[representation] == expected, f"{representation} representation failed."
+
+
+class TestConstantAmplitudeLoading:
+    """With LoadingType.CONSTANT_AMPLITUDE the direct stress curve is the one of 7.1(2): it ends at Δσ_D, without a second branch."""
+
+    def test_nominal_stress_range_stays_at_constant_amplitude_fatigue_limit(self) -> None:
+        """Beyond N_D the stress range stays at Δσ_D = 160 · (2e6 / 5e6)^(1/3) instead of following the second branch."""
+        constant = Fig7NominalStressRange(
+            delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_7_1, n_cycles=1e8, loading=LoadingType.CONSTANT_AMPLITUDE
+        )
+        variable = Fig7NominalStressRange(delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_7_1, n_cycles=1e8)
+
+        assert float(constant) == pytest.approx(expected=117.88901, rel=1e-6)
+        assert float(variable) < float(constant)
+        assert r"\frac{N_{C}}{N_{D}}" in constant.latex().equation
+
+    def test_nominal_stress_range_unchanged_on_first_branch(self) -> None:
+        """Up to N_D both curves coincide."""
+        constant = Fig7NominalStressRange(
+            delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_7_1, n_cycles=1e6, loading=LoadingType.CONSTANT_AMPLITUDE
+        )
+        variable = Fig7NominalStressRange(delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_7_1, n_cycles=1e6)
+
+        assert float(constant) == pytest.approx(expected=float(variable), rel=1e-12)
+
+    def test_number_of_cycles_infinite_below_constant_amplitude_fatigue_limit(self) -> None:
+        """Below Δσ_D = 117.889 MPa the life is infinite, where the extended curve still gives a finite number of cycles."""
+        constant = Fig7NumberOfCycles(
+            delta_sigma_r=100.0, delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_7_1, loading=LoadingType.CONSTANT_AMPLITUDE
+        )
+        variable = Fig7NumberOfCycles(delta_sigma_r=100.0, delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_7_1)
+
+        assert math.isinf(float(constant))
+        assert math.isfinite(float(variable))
+        assert constant.detailed_result["reference_point"] == "D"
+        assert constant.detailed_result["m"] is None
+        assert constant.latex().complete == r"N_{R} = \infty"
+
+    def test_number_of_cycles_at_constant_amplitude_fatigue_limit(self) -> None:
+        """At Δσ_D itself the first branch still governs, so N_R = N_D."""
+        n_r = Fig7NumberOfCycles(
+            delta_sigma_r=117.88901, delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_7_1, loading=LoadingType.CONSTANT_AMPLITUDE
+        )
+
+        assert float(n_r) == pytest.approx(expected=5e6, rel=1e-5)
+
+    @pytest.mark.parametrize("loading", list(LoadingType))
+    def test_shear_curve_ignores_the_flag(self, loading: LoadingType) -> None:
+        """Figure 7.2 has no constant amplitude fatigue limit, so it runs to the cut-off limit in both cases."""
+        stress = Fig7NominalStressRange(delta_sigma_c=100.0, curve=FatigueStrengthCurve.FIG_7_2, n_cycles=1e9, loading=loading)
+        cycles = Fig7NumberOfCycles(delta_sigma_r=40.0, delta_sigma_c=100.0, curve=FatigueStrengthCurve.FIG_7_2, loading=loading)
+
+        assert float(stress) == pytest.approx(expected=45.7305, rel=1e-5)
+        assert r"\frac{N_{C}}{N_{L}}" in stress.latex().equation
+        assert math.isinf(float(cycles))
+        assert cycles.detailed_result["reference_point"] == "L"

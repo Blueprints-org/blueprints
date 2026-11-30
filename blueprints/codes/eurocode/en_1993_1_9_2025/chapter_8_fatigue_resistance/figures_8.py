@@ -26,6 +26,18 @@ class StressType(Enum):
         return r"\Delta\tau" if self is StressType.SHEAR else r"\Delta\sigma"
 
 
+class LoadingType(Enum):
+    r"""Type of fatigue loading, which selects curve a or curve b of Figures 8.1 - 8.3.
+
+    Under constant amplitude loading (curve a) the curve ends at the constant amplitude fatigue limit
+    [$\Delta\sigma_D$]. Under variable amplitude loading the extended curve (curve b) runs on along the second branch
+    down to the variable amplitude fatigue limit [$\Delta\sigma_L$]. The shear curve (Figure 8.4) is the same for both.
+    """
+
+    CONSTANT_AMPLITUDE = "constant amplitude"
+    VARIABLE_AMPLITUDE = "variable amplitude"
+
+
 class FatigueStrengthCurve(Enum):
     r"""Standard characteristic fatigue strength curves of EN 1993-1-9:2025, Figures 8.1 - 8.4.
 
@@ -113,7 +125,6 @@ class Fig8ConstantAmplitudeFatigueLimit(Formula):
     def _evaluate(delta_sigma_c: MPA, curve: FatigueStrengthCurve) -> MPA:
         """Evaluates the formula, for more information see the __init__ method."""
         raise_if_less_or_equal_to_zero(delta_sigma_c=delta_sigma_c)
-        _raise_if_detail_category_outside_curve(delta_sigma_c, curve)
         return _fatigue_limit_branch(delta_sigma_c, curve).value
 
     def latex(self, n: int = 3) -> LatexFormula:
@@ -166,7 +177,6 @@ class Fig8VariableAmplitudeFatigueLimit(Formula):
     def _evaluate(delta_sigma_c: MPA, curve: FatigueStrengthCurve) -> MPA:
         """Evaluates the formula, for more information see the __init__ method."""
         raise_if_less_or_equal_to_zero(delta_sigma_c=delta_sigma_c)
-        _raise_if_detail_category_outside_curve(delta_sigma_c, curve)
         return _variable_amplitude_limit_branch(delta_sigma_c, curve).value
 
     def latex(self, n: int = 3) -> LatexFormula:
@@ -195,9 +205,11 @@ class Fig8NominalStressRange(Formula):
     For the shear curve (Figure 8.4) there is a single slope and [$N_D = N_L$], so the stress range stays at
     [$\Delta\tau_D = \Delta\tau_L$] for [$N > N_D$].
 
-    This is the extended fatigue resistance curve for variable amplitude loading (curve b in Figures 8.1 - 8.3). Under
-    constant amplitude loading (curve a) the fatigue resistance stays at the constant amplitude fatigue limit
-    [$\Delta\sigma_D$] for [$N > N_D$], see :class:`Fig8ConstantAmplitudeFatigueLimit`; the second branch does not apply.
+    By default this is the extended fatigue resistance curve for variable amplitude loading (curve b in Figures 8.1 - 8.3).
+    With ``loading=LoadingType.CONSTANT_AMPLITUDE`` the constant amplitude curve (curve a) is used: the second branch does not apply and
+    the fatigue resistance stays at the constant amplitude fatigue limit [$\Delta\sigma_D$] for [$N > N_D$], see
+    :class:`Fig8ConstantAmplitudeFatigueLimit`. For the shear curve (Figure 8.4) both give the same result, since
+    [$\Delta\tau_D = \Delta\tau_L$].
 
     Note: only the curve relation itself is evaluated; no low-cycle bound (the curves are defined from about
     [$10^4$] cycles) and no static upper stress limit are enforced, so for [$N < N_C$] the first branch is
@@ -207,7 +219,9 @@ class Fig8NominalStressRange(Formula):
     label = "Figures 8.1-8.4 (nominal stress range)"
     source_document = EN_1993_1_9_2025
 
-    def __init__(self, delta_sigma_c: MPA, curve: FatigueStrengthCurve, n_cycles: DIMENSIONLESS) -> None:
+    def __init__(
+        self, delta_sigma_c: MPA, curve: FatigueStrengthCurve, n_cycles: DIMENSIONLESS, loading: LoadingType = LoadingType.VARIABLE_AMPLITUDE
+    ) -> None:
         r"""[$\Delta\sigma_R$] Nominal stress range at [$N$] cycles on a standard fatigue strength curve [$MPa$].
 
         EN 1993-1-9:2025 - Chapter 8 - Fatigue resistance (Figures 8.1 - 8.4)
@@ -222,6 +236,11 @@ class Fig8NominalStressRange(Formula):
             [$m_1$], [$m_2$] and the reference cycle numbers [$N_C$], [$N_D$], [$N_L$].
         n_cycles : DIMENSIONLESS
             [$N$] Number of cycles at which the nominal stress range is read [$-$].
+        loading : LoadingType
+            ``LoadingType.VARIABLE_AMPLITUDE`` (default) for the extended curve under variable amplitude loading
+            (curve b), where the second branch runs down to [$\Delta\sigma_L$]. ``LoadingType.CONSTANT_AMPLITUDE`` for
+            the constant amplitude curve (curve a), which ends at [$\Delta\sigma_D$]. Has no effect on the shear curve
+            (Figure 8.4).
 
         Returns
         -------
@@ -231,18 +250,20 @@ class Fig8NominalStressRange(Formula):
         self.delta_sigma_c: MPA = delta_sigma_c
         self.curve: FatigueStrengthCurve = curve
         self.n_cycles: DIMENSIONLESS = n_cycles
+        self.loading: LoadingType = loading
 
     @staticmethod
-    def _evaluate(delta_sigma_c: MPA, curve: FatigueStrengthCurve, n_cycles: DIMENSIONLESS) -> MPA:
+    def _evaluate(
+        delta_sigma_c: MPA, curve: FatigueStrengthCurve, n_cycles: DIMENSIONLESS, loading: LoadingType = LoadingType.VARIABLE_AMPLITUDE
+    ) -> MPA:
         """Evaluates the formula, for more information see the __init__ method."""
         raise_if_less_or_equal_to_zero(delta_sigma_c=delta_sigma_c, n_cycles=n_cycles)
-        _raise_if_detail_category_outside_curve(delta_sigma_c, curve)
-        return _branch_at_cycles(delta_sigma_c, curve, n_cycles).value
+        return _branch_at_cycles(delta_sigma_c, curve, n_cycles, loading).value
 
     def latex(self, n: int = 3) -> LatexFormula:
         """Returns LatexFormula object for the nominal stress range at the requested number of cycles."""
         return _stress_range_latex(
-            branch=_branch_at_cycles(self.delta_sigma_c, self.curve, self.n_cycles),
+            branch=_branch_at_cycles(self.delta_sigma_c, self.curve, self.n_cycles, self.loading),
             symbol=self.curve.stress_type.symbol,
             out_subscript="R",
             result=float(self),
@@ -267,16 +288,19 @@ class Fig8NumberOfCycles(Formula):
     For the shear curve (Figure 8.4) there is a single slope ending at [$\Delta\tau_D = \Delta\tau_L$], so any
     [$\Delta\tau_R < \Delta\tau_D$] gives infinite life.
 
-    This is the extended fatigue resistance curve for variable amplitude loading (curve b in Figures 8.1 - 8.3), as used
-    in a Palmgren-Miner summation over a stress range spectrum. Under constant amplitude loading (curve a) any
-    [$\Delta\sigma_R < \Delta\sigma_D$] gives infinite life, so compare [$\Delta\sigma_R$] with
-    :class:`Fig8ConstantAmplitudeFatigueLimit` first; the second branch does not apply.
+    By default this is the extended fatigue resistance curve for variable amplitude loading (curve b in Figures 8.1 - 8.3),
+    as used in a Palmgren-Miner summation over a stress range spectrum. With ``loading=LoadingType.CONSTANT_AMPLITUDE`` the constant
+    amplitude curve (curve a) is used: the second branch does not apply and any [$\Delta\sigma_R < \Delta\sigma_D$] gives
+    infinite life, see :class:`Fig8ConstantAmplitudeFatigueLimit`. For the shear curve (Figure 8.4) both give the same
+    result, since [$\Delta\tau_D = \Delta\tau_L$].
     """
 
     label = "Figures 8.1-8.4 (number of cycles)"
     source_document = EN_1993_1_9_2025
 
-    def __init__(self, delta_sigma_r: MPA, delta_sigma_c: MPA, curve: FatigueStrengthCurve) -> None:
+    def __init__(
+        self, delta_sigma_r: MPA, delta_sigma_c: MPA, curve: FatigueStrengthCurve, loading: LoadingType = LoadingType.VARIABLE_AMPLITUDE
+    ) -> None:
         r"""[$N_R$] Number of cycles to failure for an applied stress range on a standard fatigue strength curve [$-$].
 
         EN 1993-1-9:2025 - Chapter 8 - Fatigue resistance (Figures 8.1 - 8.4)
@@ -284,7 +308,7 @@ class Fig8NumberOfCycles(Formula):
         Parameters
         ----------
         delta_sigma_r : MPA
-            [$\Delta\sigma_R$] Applied constant-amplitude stress range to find the number of cycles for [$MPa$].
+            [$\Delta\sigma_R$] Applied stress range to find the number of cycles for [$MPa$].
             For shear curves this is the applied shear stress range [$\Delta\tau_R$].
         delta_sigma_c : MPA
             [$\Delta\sigma_C$] Detail category: the reference fatigue strength at [$N_C = 2 \cdot 10^6$] cycles [$MPa$].
@@ -292,6 +316,11 @@ class Fig8NumberOfCycles(Formula):
         curve : FatigueStrengthCurve
             The standard fatigue strength curve to read from (one of Figures 8.1 - 8.4), fixing the slopes
             [$m_1$], [$m_2$] and the reference cycle numbers [$N_C$], [$N_D$], [$N_L$].
+        loading : LoadingType
+            ``LoadingType.VARIABLE_AMPLITUDE`` (default) for the extended curve under variable amplitude loading
+            (curve b), where the second branch runs down to [$\Delta\sigma_L$]. ``LoadingType.CONSTANT_AMPLITUDE`` for
+            the constant amplitude curve (curve a), which ends at [$\Delta\sigma_D$]. Has no effect on the shear curve
+            (Figure 8.4).
 
         Returns
         -------
@@ -301,15 +330,17 @@ class Fig8NumberOfCycles(Formula):
         self.delta_sigma_r: MPA = delta_sigma_r
         self.delta_sigma_c: MPA = delta_sigma_c
         self.curve: FatigueStrengthCurve = curve
+        self.loading: LoadingType = loading
 
     @staticmethod
-    def _evaluate(delta_sigma_r: MPA, delta_sigma_c: MPA, curve: FatigueStrengthCurve) -> DIMENSIONLESS:
+    def _evaluate(
+        delta_sigma_r: MPA, delta_sigma_c: MPA, curve: FatigueStrengthCurve, loading: LoadingType = LoadingType.VARIABLE_AMPLITUDE
+    ) -> DIMENSIONLESS:
         """Evaluates the formula, for more information see the __init__ method."""
         raise_if_negative(delta_sigma_r=delta_sigma_r)
         raise_if_less_or_equal_to_zero(delta_sigma_c=delta_sigma_c)
-        _raise_if_detail_category_outside_curve(delta_sigma_c, curve)
 
-        return _governing_branch(delta_sigma_r, delta_sigma_c, curve).value
+        return _governing_branch(delta_sigma_r, delta_sigma_c, curve, loading).value
 
     @property
     def detailed_result(self) -> dict:
@@ -320,9 +351,10 @@ class Fig8NumberOfCycles(Formula):
         dict
             ``reference_point`` ("C", "D" or "L"), the governing reference strength ``delta_sigma_ref`` [$MPa$]
             ([$\Delta\sigma_C$], [$\Delta\sigma_D$] or [$\Delta\sigma_L$]), its cycle number ``n_ref`` [$-$], the
-            governing slope ``m`` [$-$] (``None`` below the variable amplitude fatigue limit) and the number of cycles ``n_r`` [$-$].
+            governing slope ``m`` [$-$] (``None`` where the life is infinite: below [$\Delta\sigma_L$], or below
+            [$\Delta\sigma_D$] under constant amplitude loading) and the number of cycles ``n_r`` [$-$].
         """
-        branch = _governing_branch(self.delta_sigma_r, self.delta_sigma_c, self.curve)
+        branch = _governing_branch(self.delta_sigma_r, self.delta_sigma_c, self.curve, self.loading)
         return {
             "reference_point": branch.reference_point,
             "delta_sigma_ref": branch.delta_sigma_ref,
@@ -334,7 +366,7 @@ class Fig8NumberOfCycles(Formula):
     def latex(self, n: int = 3) -> LatexFormula:
         """Returns LatexFormula object for the number of cycles at the applied stress range."""
         return _cycles_latex(
-            branch=_governing_branch(self.delta_sigma_r, self.delta_sigma_c, self.curve),
+            branch=_governing_branch(self.delta_sigma_r, self.delta_sigma_c, self.curve, self.loading),
             symbol=self.curve.stress_type.symbol,
             result=float(self),
             n=n,
@@ -367,7 +399,8 @@ class _StressRangeBranch:
 class _CyclesBranch:
     """A constant-slope branch of a fatigue strength curve, inverted to give the cycles at an applied stress range.
 
-    Below the variable amplitude fatigue limit L the curve has no power-law relation, which is carried as ``m = None``.
+    Where the life is infinite the curve has no power-law relation, which is carried as ``m = None``: below the variable
+    amplitude fatigue limit L, or below the constant amplitude fatigue limit D under constant amplitude loading.
     """
 
     reference_point: Literal["C", "D", "L"]
@@ -421,11 +454,14 @@ def _variable_amplitude_limit_branch(delta_sigma_c: MPA, curve: FatigueStrengthC
     )
 
 
-def _branch_at_cycles(delta_sigma_c: MPA, curve: FatigueStrengthCurve, n_cycles: DIMENSIONLESS) -> _StressRangeBranch:
+def _branch_at_cycles(
+    delta_sigma_c: MPA, curve: FatigueStrengthCurve, n_cycles: DIMENSIONLESS, loading: LoadingType = LoadingType.VARIABLE_AMPLITUDE
+) -> _StressRangeBranch:
     r"""The branch of ``curve`` that governs the nominal stress range at [$N$] cycles.
 
-    Beyond the end of the curve the stress range stays constant, which is expressed by targeting [$N_L$] instead
-    of [$N$].
+    Beyond the end of the curve the stress range stays constant, which is expressed by targeting the corner of the
+    curve instead of [$N$]: [$N_L$] for the extended curve under variable amplitude loading, [$N_D$] for the
+    constant amplitude curve.
     """
     if n_cycles <= curve.n_d:
         # first branch, slope m1 (also covers N < N_C, where the branch is extrapolated)
@@ -437,6 +473,9 @@ def _branch_at_cycles(delta_sigma_c: MPA, curve: FatigueStrengthCurve, n_cycles:
             target_symbol="N",
             target_n=n_cycles,
         )
+    if curve.m2 is not None and loading is LoadingType.CONSTANT_AMPLITUDE:
+        # constant amplitude loading: no second branch, constant at the constant amplitude fatigue limit
+        return _fatigue_limit_branch(delta_sigma_c, curve)
     if curve.m2 is None or n_cycles > curve.n_l:
         # beyond the end of the curve, constant at the variable amplitude fatigue limit
         return _variable_amplitude_limit_branch(delta_sigma_c, curve)
@@ -450,12 +489,15 @@ def _branch_at_cycles(delta_sigma_c: MPA, curve: FatigueStrengthCurve, n_cycles:
     )
 
 
-def _governing_branch(delta_sigma_r: MPA, delta_sigma_c: MPA, curve: FatigueStrengthCurve) -> _CyclesBranch:
+def _governing_branch(
+    delta_sigma_r: MPA, delta_sigma_c: MPA, curve: FatigueStrengthCurve, loading: LoadingType = LoadingType.VARIABLE_AMPLITUDE
+) -> _CyclesBranch:
     r"""The branch of ``curve`` that governs [$\Delta\sigma_R$].
 
     The fatigue strength curve is piecewise; the governing branch is the one whose stress range covers
     [$\Delta\sigma_R$]. Below the variable amplitude fatigue limit the life is infinite and there is no power-law relation to
-    evaluate, which the returned branch carries as reference point "L" without a slope.
+    evaluate, which the returned branch carries as reference point "L" without a slope. Under constant amplitude loading
+    the curve ends at the constant amplitude fatigue limit instead, so the infinite life branch carries reference point "D".
     """
     delta_sigma_d = _fatigue_limit_branch(delta_sigma_c, curve).value
     if delta_sigma_r >= delta_sigma_d:
@@ -464,6 +506,15 @@ def _governing_branch(delta_sigma_r: MPA, delta_sigma_c: MPA, curve: FatigueStre
             delta_sigma_ref=delta_sigma_c,
             n_ref=curve.n_c,
             m=curve.m1,
+            delta_sigma_r=delta_sigma_r,
+        )
+    if curve.m2 is not None and loading is LoadingType.CONSTANT_AMPLITUDE:
+        # constant amplitude loading: no second branch, infinite life below the constant amplitude fatigue limit
+        return _CyclesBranch(
+            reference_point="D",
+            delta_sigma_ref=delta_sigma_d,
+            n_ref=curve.n_d,
+            m=None,
             delta_sigma_r=delta_sigma_r,
         )
     limit = _variable_amplitude_limit_branch(delta_sigma_c, curve)
@@ -483,24 +534,6 @@ def _governing_branch(delta_sigma_r: MPA, delta_sigma_c: MPA, curve: FatigueStre
         m=None,
         delta_sigma_r=delta_sigma_r,
     )
-
-
-# Detail category separating Figure 8.2a (this value and above) from Figure 8.2b (below) [MPa].
-_DETAIL_CATEGORY_SPLIT_FIG_8_2: MPA = 71.0
-
-
-def _raise_if_detail_category_outside_curve(delta_sigma_c: MPA, curve: FatigueStrengthCurve) -> None:
-    """Raises a ValueError when ``delta_sigma_c`` does not belong to ``curve``: Figure 8.2a is for 71 and above, 8.2b below 71."""
-    if curve is FatigueStrengthCurve.FIG_8_2A and delta_sigma_c < _DETAIL_CATEGORY_SPLIT_FIG_8_2:
-        raise ValueError(
-            f"Detail category {delta_sigma_c} is below {_DETAIL_CATEGORY_SPLIT_FIG_8_2:g}, so Figure 8.2a does not apply. "
-            "Use FatigueStrengthCurve.FIG_8_2B."
-        )
-    if curve is FatigueStrengthCurve.FIG_8_2B and delta_sigma_c >= _DETAIL_CATEGORY_SPLIT_FIG_8_2:
-        raise ValueError(
-            f"Detail category {delta_sigma_c} is {_DETAIL_CATEGORY_SPLIT_FIG_8_2:g} or above, so Figure 8.2b does not apply. "
-            "Use FatigueStrengthCurve.FIG_8_2A."
-        )
 
 
 # the branch anchored at the detail category C runs at slope m_1, the one anchored at the fatigue limit D at m_2
@@ -524,7 +557,7 @@ def _stress_range_latex(branch: _StressRangeBranch, symbol: str, out_subscript: 
 
 
 def _cycles_latex(branch: _CyclesBranch, symbol: str, result: DIMENSIONLESS, n: int) -> LatexFormula:
-    """Renders the number of cycles read off ``branch``; below the limit L the life is infinite, so there is no fraction to evaluate."""
+    """Renders the number of cycles read off ``branch``; where the life is infinite there is no fraction to evaluate."""
     if branch.m is None:
         return LatexFormula(return_symbol="N_{R}", result=r"\infty", comparison_operator_label="=")
     ref = branch.reference_point
