@@ -158,8 +158,8 @@ class SectionPropertiesYZ:
     i22_c : float | None
         Second moment of area about the centroidal principal 22-axis.
     phi : float | None
-        Principal axis angle [degrees], measured counter-clockwise from the
-        positive y-axis to the positive 11-axis in the Blueprints frame.
+        Principal axis angle [degrees], measured from the positive y-axis
+        towards the positive z-axis.
     z11_plus : float | None
         Elastic section modulus about the principal 11-axis for the fibre at
         positive 22-coordinate.

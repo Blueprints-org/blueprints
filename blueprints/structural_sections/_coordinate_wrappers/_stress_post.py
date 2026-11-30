@@ -45,7 +45,7 @@ from blueprints.structural_sections._coordinate_wrappers._coordinate_warning imp
 
 if TYPE_CHECKING:
     import matplotlib.axes
-    from sectionproperties.analysis.section import MaterialGroup, Section
+    from sectionproperties.analysis.section import Section
     from sectionproperties.post.stress_post import StressPost as SpStressPost
     from sectionproperties.pre.pre import Material
 
@@ -471,8 +471,3 @@ class StressPostYZ:
     def section(self) -> Section:
         """Get the underlying section object."""
         return self._sp_stress_post.section
-
-    @property
-    def material_groups(self) -> list[MaterialGroup]:
-        """Get the material groups."""
-        return self._sp_stress_post.material_groups

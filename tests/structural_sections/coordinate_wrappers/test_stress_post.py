@@ -152,9 +152,7 @@ class TestStressPostYZ:
         assert kwargs["y"] == 20.0
         assert kwargs["title"] == "Mohr's Circles for 3D Stress State at (10.0, 20.0)"
 
-    def test_section_and_material_groups_are_delegated(self) -> None:
-        """The underlying section and material groups stay accessible."""
+    def test_section_is_delegated(self) -> None:
+        """The underlying section stays accessible."""
         sp_post = MagicMock()
-        post = StressPostYZ(sp_post)
-        assert post.section is sp_post.section
-        assert post.material_groups is sp_post.material_groups
+        assert StressPostYZ(sp_post).section is sp_post.section

@@ -85,6 +85,18 @@ warnings.simplefilter("ignore", CoordinateSystemWarning)
 - `plot_stress(stress=...)` takes the Blueprints labels, e.g. `"my_xx"`, `"vz_xyz"` or `"vm"`. `plot_stress_vector(stress=...)` takes `"mx_xyz"`, `"vy_xyz"`, `"vz_xyz"`, `"v_xyz"` or `"xyz"`. Any other label (including `sectionproperties` labels such as `"zz"`) raises a `ValueError`.
 - `plot_mohrs_circles(y=..., z=...)` takes a position in Blueprints coordinates.
 
+### Sign conventions of forces and moments
+
+The forces and moments follow the Blueprints axes, but the moments are **not** all right-handed about their axis. The signs of the applied moments are:
+
+| Input | Positive value gives                                                      |
+|-------|---------------------------------------------------------------------------|
+| `m_x` | shear flow that runs **counter-clockwise on screen** (looking along x)    |
+| `m_y` | **compression** at positive z (top fibre) and tension at negative z       |
+| `m_z` | **tension** at positive y (left side on screen) and compression at negative y |
+
+The signed shear stresses of `get_stress()` follow from these conventions: `sig_xy_mx` and `sig_xz_mx` are the y and z components of the torsional shear flow, so for a positive `m_x` they point counter-clockwise on screen. Their sign changes when `m_x` changes sign. Check these conventions before combining results with moments from another program.
+
 ```python
 stress_post = profile.calculate_stress(n=100.0, m_y=50.0)
 stress = stress_post.get_stress()[0]

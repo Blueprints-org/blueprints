@@ -20,16 +20,18 @@ class PropertyMapping(NamedTuple):
     """How a Blueprints property relates to the raw sectionproperties result.
 
     bp: name of the Blueprints property.
-    sp: name of the raw sectionproperties property it is taken from (bp = sign * sp).
+    sp: name of the raw sectionproperties property it is taken from (bp = sign * sp + offset).
     sign: +1 or -1.
     mirrored: name of the property of the sectionproperties result of the mirrored section that has the same value
         (the mirrored section has sectionproperties axes x, y that are the Blueprints axes y, z), None if it cannot be compared.
+    offset: constant added after the sign flip, only used by the principal axis angle phi (the 11-axis points the other way).
     """
 
     bp: str
     sp: str
     sign: int
     mirrored: str | None
+    offset: float = 0.0
 
 
 # Every property of sectionproperties, written out by hand (not derived from the implementation).
@@ -61,7 +63,7 @@ MAPPING = [
     PropertyMapping("rz_c", "ry_c", 1, "ry_c"),
     PropertyMapping("i11_c", "i11_c", 1, "i11_c"),
     PropertyMapping("i22_c", "i22_c", 1, "i22_c"),
-    PropertyMapping("phi", "phi", -1, "phi"),
+    PropertyMapping("phi", "phi", -1, "phi", offset=-180.0),
     PropertyMapping("z11_plus", "z11_minus", 1, "z11_plus"),
     PropertyMapping("z11_minus", "z11_plus", 1, "z11_minus"),
     PropertyMapping("z22_plus", "z22_plus", 1, "z22_plus"),
@@ -235,7 +237,7 @@ class TestSectionPropertiesYZ:
     ) -> None:
         """Each Blueprints value is the (sign flipped) raw value of the property it is mapped to."""
         raw = getattr(sp_props, row.sp)
-        assert np.allclose(getattr(from_raw, row.bp), row.sign * raw, rtol=1e-12, atol=0.0)
+        assert np.allclose(getattr(from_raw, row.bp), row.sign * raw + row.offset, rtol=1e-12, atol=0.0)
 
     def test_sign_flips_are_not_vacuous(self, sp_props: SpSectionProperties) -> None:
         """The reference section is asymmetric, so every property that changes sign is non zero."""
@@ -260,12 +262,10 @@ class TestSectionPropertiesYZ:
 
         expected = getattr(sp_props_mirrored, row.mirrored)
         actual = getattr(from_raw, row.bp)
-        if row.bp == "phi":
-            # a principal axis angle is only defined up to 180 degrees
-            assert (actual - expected + 90.0) % 180.0 - 90.0 == pytest.approx(0.0, abs=0.5)
-        else:
-            # the finite element mesh of the mirrored section is not exactly the mirrored mesh
-            assert actual == pytest.approx(expected, rel=2e-2, abs=1e-2)
+        # the finite element mesh of the mirrored section is not exactly the mirrored mesh
+        # phi is compared without modulo: the signed principal values (y11_se, z11_plus, beta_11_plus) depend on the direction of the 11-axis
+        abs_tol = 0.5 if row.bp == "phi" else 1e-2
+        assert actual == pytest.approx(expected, rel=2e-2, abs=abs_tol)
 
 
 class TestCoordinateSystemWarning:

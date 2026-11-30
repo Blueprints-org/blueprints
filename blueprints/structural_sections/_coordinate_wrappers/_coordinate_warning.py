@@ -11,7 +11,7 @@ from functools import wraps
 class CoordinateSystemWarning(UserWarning):
     """Results are expressed in the Blueprints coordinate system, which differs from the ``sectionproperties`` one.
 
-    This is a breaking change made in version 0.9.0.
+    This is a breaking change made in version 0.9.0. This warning will be removed in version 0.12.0.
     """
 
 
