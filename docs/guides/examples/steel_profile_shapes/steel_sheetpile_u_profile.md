@@ -37,6 +37,7 @@ import matplotlib.pyplot as plt  # markdown-exec: hide
 buffer = StringIO()  # markdown-exec: hide
 plt.savefig(buffer, format="svg")  # markdown-exec: hide
 print(buffer.getvalue())  # markdown-exec: hide
+plt.close("all")  # markdown-exec: hide
 ```
 
 ## 3. Access the Section Properties
@@ -65,6 +66,7 @@ import matplotlib.pyplot as plt  # markdown-exec: hide
 buffer = StringIO()  # markdown-exec: hide
 plt.savefig(buffer, format="svg")  # markdown-exec: hide
 print(buffer.getvalue())  # markdown-exec: hide
+plt.close("all")  # markdown-exec: hide
 ```
 
 ## 5. Apply a Corrosion Allowance (optional)
@@ -81,6 +83,7 @@ import matplotlib.pyplot as plt  # markdown-exec: hide
 buffer = StringIO()  # markdown-exec: hide
 plt.savefig(buffer, format="svg")  # markdown-exec: hide
 print(buffer.getvalue())  # markdown-exec: hide
+plt.close("all")  # markdown-exec: hide
 ```
 
 ## 6. Use a Standard GU Sheet Pile (optional)
@@ -104,6 +107,7 @@ import matplotlib.pyplot as plt  # markdown-exec: hide
 buffer = StringIO()  # markdown-exec: hide
 plt.savefig(buffer, format="svg")  # markdown-exec: hide
 print(buffer.getvalue())  # markdown-exec: hide
+plt.close("all")  # markdown-exec: hide
 ```
 
 ## 7. Define a Custom U-Shaped Sheet Pile (optional)
@@ -128,4 +132,5 @@ import matplotlib.pyplot as plt  # markdown-exec: hide
 buffer = StringIO()  # markdown-exec: hide
 plt.savefig(buffer, format="svg")  # markdown-exec: hide
 print(buffer.getvalue())  # markdown-exec: hide
+plt.close("all")  # markdown-exec: hide
 ```

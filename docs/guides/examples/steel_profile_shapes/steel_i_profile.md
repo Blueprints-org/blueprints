@@ -49,6 +49,7 @@ import matplotlib.pyplot as plt  # markdown-exec: hide
 buffer = StringIO()  # markdown-exec: hide
 plt.savefig(buffer, format="svg")  # markdown-exec: hide
 print(buffer.getvalue())  # markdown-exec: hide
+plt.close("all")  # markdown-exec: hide
 ```
 
 ## 4. Access the Section Properties
@@ -89,6 +90,7 @@ import matplotlib.pyplot as plt  # markdown-exec: hide
 buffer = StringIO()  # markdown-exec: hide
 plt.savefig(buffer, format="svg")  # markdown-exec: hide
 print(buffer.getvalue())  # markdown-exec: hide
+plt.close("all")  # markdown-exec: hide
 ```
 
 ## 6. Access the Custom Profile Properties

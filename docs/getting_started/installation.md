@@ -96,8 +96,8 @@ python --version
 Now that you have Blueprints installed, you can:
 
 - Check out the [Quick Start Guide](quick_start.md) to begin using Blueprints
-- Explore the [API Reference](../API reference/) for detailed documentation
-- Browse [Examples](../guides/examples/) to see Blueprints in action
+- Explore the [API Reference](../API reference/index.md) for detailed documentation
+- Browse [Examples](../guides/examples/index.md) to see Blueprints in action
 
 ## Getting Help
 

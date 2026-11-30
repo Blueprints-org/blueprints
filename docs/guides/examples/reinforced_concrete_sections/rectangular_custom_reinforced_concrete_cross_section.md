@@ -166,6 +166,7 @@ from io import StringIO  # markdown-exec: hide
 buffer = StringIO()  # markdown-exec: hide
 plt.savefig(buffer, format="svg")  # markdown-exec: hide
 print(buffer.getvalue())  # markdown-exec: hide
+plt.close("all")  # markdown-exec: hide
 ```
 
 ## Summary

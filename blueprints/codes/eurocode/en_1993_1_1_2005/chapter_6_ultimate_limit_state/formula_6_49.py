@@ -85,7 +85,7 @@ class SubForm6Dot49Phi(Formula):
         alpha: DIMENSIONLESS,
         lambda_bar: DIMENSIONLESS,
     ) -> None:
-        r"""[$\Phi$] Value to determine the reduction factor [$\chi$] [-].
+        r"""[$\Phi$] Value to determine the reduction factor [$\chi$], see Form6Dot49ReductionFactorForBuckling [-].
 
         EN 1993-1-1:2005 art.6.3.1.2(1) - Formula (6.49)
 
