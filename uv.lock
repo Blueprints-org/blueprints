@@ -101,6 +101,7 @@ cli = [
     { name = "mkdocstrings", extra = ["python"] },
     { name = "natsort" },
     { name = "pre-commit" },
+    { name = "properdocs" },
     { name = "pygments" },
     { name = "pytest" },
     { name = "pytest-cov" },
@@ -133,6 +134,7 @@ docs = [
     { name = "mkdocs-open-in-new-tab" },
     { name = "mkdocstrings", extra = ["python"] },
     { name = "natsort" },
+    { name = "properdocs" },
     { name = "pygments" },
 ]
 test = [
@@ -180,6 +182,7 @@ cli = [
     { name = "mkdocstrings", extras = ["python"], specifier = ">=0.29.1,<1.1.0" },
     { name = "natsort", specifier = "~=8.4.0" },
     { name = "pre-commit", specifier = "==4.7.0" },
+    { name = "properdocs", specifier = "~=1.6.7" },
     { name = "pygments", specifier = "==2.21.0" },
     { name = "pytest", specifier = "==9.2.0" },
     { name = "pytest-cov", specifier = "==7.1.0" },
@@ -212,6 +215,7 @@ docs = [
     { name = "mkdocs-open-in-new-tab", specifier = "~=1.0.8" },
     { name = "mkdocstrings", extras = ["python"], specifier = ">=0.29.1,<1.1.0" },
     { name = "natsort", specifier = "~=8.4.0" },
+    { name = "properdocs", specifier = "~=1.6.7" },
     { name = "pygments", specifier = "==2.21.0" },
 ]
 test = [

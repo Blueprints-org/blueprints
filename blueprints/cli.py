@@ -500,7 +500,7 @@ def check() -> None:  # noqa: PLR0915
 def docs() -> None:
     """Serve documentation locally with live reload.
 
-    Starts MkDocs development server with live reload enabled.
+    Starts the ProperDocs development server with live reload enabled.
     Documentation will be available at http://localhost:8000
 
     Notes
@@ -511,12 +511,12 @@ def docs() -> None:
     Raises
     ------
     SystemExit
-        Exits with code returned by mkdocs serve command.
+        Exits with code returned by the properdocs serve command.
     """
     console.print("[bold blue]Starting documentation server...[/bold blue]")
     console.print("[bold green]Documentation available at http://localhost:8000[/bold green]")
     console.print("[bold yellow]Press Ctrl+C to stop the server[/bold yellow]")
-    run_command(["uv", "run", "mkdocs", "serve", "--livereload"])
+    run_command(["uv", "run", "properdocs", "serve", "--livereload"])
 
 
 if __name__ == "__main__":  # pragma: no cover

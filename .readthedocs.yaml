@@ -20,12 +20,6 @@ build:
        - uv venv "${READTHEDOCS_VIRTUALENV_PATH}"
     install:
        - UV_PROJECT_ENVIRONMENT="${READTHEDOCS_VIRTUALENV_PATH}" uv sync --frozen --group docs
-
-# Build documentation in the "docs/" directory with mkdocs
-mkdocs:
-  configuration: mkdocs.yml
-
-# Optionally build your docs in additional formats such as PDF and ePub
-formats:
-  - pdf
-  - epub
+    build:
+      html:
+        - '"${READTHEDOCS_VIRTUALENV_PATH}/bin/properdocs" build --site-dir "${READTHEDOCS_OUTPUT}/html"'
