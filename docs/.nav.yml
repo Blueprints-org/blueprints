@@ -56,6 +56,7 @@ nav:
             - Formulas: guides/concepts/codes/eurocode/en_1993_5_2007/formulas.md
             - Tables: guides/concepts/codes/eurocode/en_1993_5_2007/tables.md
           - EN 1993-1-1:2022 (Steel): guides/concepts/codes/eurocode/en_1993_1_1_2022/formulas.md
+          - EN 1995-1-1:2004 (Timber): guides/concepts/codes/eurocode/en_1995_1_1_2004/formulas.md
           - EN 1995-1-1:2023 (Timber): guides/concepts/codes/eurocode/en_1995_1_1_2023/formulas.md
           - EN 1995-1-1:2025 (Timber): guides/concepts/codes/eurocode/en_1995_1_1_2025/formulas.md
           - EN 338:2016 (Timber Strength Classes): guides/concepts/codes/eurocode/en_338_2016/tables.md
