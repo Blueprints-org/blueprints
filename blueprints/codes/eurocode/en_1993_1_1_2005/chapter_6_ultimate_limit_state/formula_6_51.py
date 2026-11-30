@@ -155,7 +155,7 @@ class Form6Dot51NonDimensionalSlendernessFromBucklingLengthClass4(Formula):
             _equation,
             {
                 r"L_{cr}": f"{self.l_cr:.{n}f}",
-                r"{i}": f"{{{self.i:.{n}f}}}",
+                r"i": f"{self.i:.{n}f}",
                 r"A_{eff}": f"{self.a_eff:.{n}f}",
                 r"{A}": f"{{{self.a:.{n}f}}}",
                 r"\lambda_1": f"{self.lambda_1:.{n}f}",
@@ -166,7 +166,7 @@ class Form6Dot51NonDimensionalSlendernessFromBucklingLengthClass4(Formula):
             _equation,
             {
                 r"L_{cr}": rf"{self.l_cr:.{n}f} \ mm",
-                r"{i}": rf"{{{self.i:.{n}f} \ mm}}",
+                r"i": rf"{self.i:.{n}f} \ mm",
                 r"A_{eff}": rf"{self.a_eff:.{n}f} \ mm^2",
                 r"{A}": rf"{{{self.a:.{n}f} \ mm^2}}",
                 r"\lambda_1": f"{self.lambda_1:.{n}f}",

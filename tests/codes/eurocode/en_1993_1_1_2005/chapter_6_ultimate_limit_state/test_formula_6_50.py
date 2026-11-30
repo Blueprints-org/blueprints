@@ -6,6 +6,7 @@ from blueprints.codes.eurocode.en_1993_1_1_2005.chapter_6_ultimate_limit_state.f
     Form6Dot50NonDimensionalSlendernessClass1And2And3,
     Form6Dot50NonDimensionalSlendernessFromBucklingLengthClass1And2And3,
     SubForm6Dot50SlendernessValueLambda1,
+    SubForm6Dot50SlendernessValueLambda1FromEpsilon,
 )
 from blueprints.validations import LessOrEqualToZeroError, NegativeValueError
 
@@ -208,6 +209,60 @@ class TestSubForm6Dot50SlendernessValueLambda1:
 
         # Object to test
         latex = SubForm6Dot50SlendernessValueLambda1(e=e, f_y=f_y).latex()
+
+        actual = {
+            "complete": latex.complete,
+            "complete_with_units": latex.complete_with_units,
+            "short": latex.short,
+        }
+
+        assert expected == actual[representation], f"{representation} representation failed."
+
+
+class TestSubForm6Dot50SlendernessValueLambda1FromEpsilon:
+    """Validation for the sub-formula of formulas 6.50 and 6.51 from EN 1993-1-1:2005, the expression with epsilon."""
+
+    def test_evaluation(self) -> None:
+        """Tests the evaluation of the result."""
+        # Example values
+        epsilon = 0.814
+
+        # Object to test
+        formula = SubForm6Dot50SlendernessValueLambda1FromEpsilon(epsilon=epsilon)
+
+        # Expected result, manually calculated
+        # 93.9 * 0.814 = 76.4346
+        manually_calculated_result = 76.4346  # -
+
+        assert formula == pytest.approx(expected=manually_calculated_result, rel=1e-4)
+
+    @pytest.mark.parametrize(
+        "epsilon",
+        [
+            0.0,  # epsilon is zero
+            -0.814,  # epsilon is negative
+        ],
+    )
+    def test_raise_error_when_invalid_values_are_given(self, epsilon: float) -> None:
+        """Test invalid values."""
+        with pytest.raises(LessOrEqualToZeroError):
+            SubForm6Dot50SlendernessValueLambda1FromEpsilon(epsilon=epsilon)
+
+    @pytest.mark.parametrize(
+        ("representation", "expected"),
+        [
+            ("complete", r"\lambda_1 = 93.9 \cdot \epsilon = 93.9 \cdot 0.814 = 76.435 \ -"),
+            ("complete_with_units", r"\lambda_1 = 93.9 \cdot \epsilon = 93.9 \cdot 0.814 = 76.435 \ -"),
+            ("short", r"\lambda_1 = 76.435 \ -"),
+        ],
+    )
+    def test_latex(self, representation: str, expected: str) -> None:
+        """Test the latex representation of the formula."""
+        # Example values
+        epsilon = 0.814
+
+        # Object to test
+        latex = SubForm6Dot50SlendernessValueLambda1FromEpsilon(epsilon=epsilon).latex()
 
         actual = {
             "complete": latex.complete,

@@ -146,7 +146,7 @@ class Form6Dot50NonDimensionalSlendernessFromBucklingLengthClass1And2And3(Formul
             _equation,
             {
                 r"L_{cr}": f"{self.l_cr:.{n}f}",
-                r"{i}": f"{{{self.i:.{n}f}}}",
+                r"i": f"{self.i:.{n}f}",
                 r"\lambda_1": f"{self.lambda_1:.{n}f}",
             },
             False,
@@ -155,7 +155,7 @@ class Form6Dot50NonDimensionalSlendernessFromBucklingLengthClass1And2And3(Formul
             _equation,
             {
                 r"L_{cr}": rf"{self.l_cr:.{n}f} \ mm",
-                r"{i}": rf"{{{self.i:.{n}f} \ mm}}",
+                r"i": rf"{self.i:.{n}f} \ mm",
                 r"\lambda_1": f"{self.lambda_1:.{n}f}",
             },
             False,
@@ -186,8 +186,8 @@ class SubForm6Dot50SlendernessValueLambda1(Formula):
 
         EN 1993-1-1:2005 art.6.3.1.3(1) - Formula (6.50)
 
-        The standard also prints this value as [$93.9 \cdot \epsilon$] with [$\epsilon = \sqrt{235 / f_y}$]. That is this
-        expression for [$E = 210000$] [$MPa$] with the factor rounded to 93.9, so the two differ in the fourth significant digit.
+        The standard also prints this value as [$93.9 \cdot \epsilon$], see SubForm6Dot50SlendernessValueLambda1FromEpsilon. That is
+        this expression for [$E = 210000$] [$MPa$] with the factor rounded to 93.9, so the two differ in the fourth significant digit.
 
         Parameters
         ----------
@@ -217,7 +217,7 @@ class SubForm6Dot50SlendernessValueLambda1(Formula):
         _numeric_equation: str = latex_replace_symbols(
             _equation,
             {
-                r"{E}": f"{{{self.e:.{n}f}}}",
+                r"E": f"{self.e:.{n}f}",
                 r"f_y": f"{self.f_y:.{n}f}",
             },
             False,
@@ -225,7 +225,7 @@ class SubForm6Dot50SlendernessValueLambda1(Formula):
         _numeric_equation_with_units: str = latex_replace_symbols(
             _equation,
             {
-                r"{E}": rf"{{{self.e:.{n}f} \ MPa}}",
+                r"E": rf"{self.e:.{n}f} \ MPa",
                 r"f_y": rf"{self.f_y:.{n}f} \ MPa",
             },
             False,
@@ -236,6 +236,64 @@ class SubForm6Dot50SlendernessValueLambda1(Formula):
             equation=_equation,
             numeric_equation=_numeric_equation,
             numeric_equation_with_units=_numeric_equation_with_units,
+            comparison_operator_label="=",
+            unit="-",
+        )
+
+
+class SubForm6Dot50SlendernessValueLambda1FromEpsilon(Formula):
+    r"""Class representing the sub-formula of formulas 6.50 and 6.51 for the calculation of [$\lambda_1$], from
+    [$\epsilon$].
+    """
+
+    label = "6.50"
+    source_document = EN_1993_1_1_2005
+
+    def __init__(
+        self,
+        epsilon: DIMENSIONLESS,
+    ) -> None:
+        r"""[$\lambda_1$] Slenderness value to determine the relative slenderness [-].
+
+        EN 1993-1-1:2005 art.6.3.1.3(1) - Formula (6.50)
+
+        This is the second of the two expressions the standard prints for [$\lambda_1$]. The first one is implemented in
+        SubForm6Dot50SlendernessValueLambda1. The factor 93.9 is [$\pi \cdot \sqrt{E / 235}$] for [$E = 210000$] [$MPa$],
+        rounded, so the two differ in the fourth significant digit.
+
+        Parameters
+        ----------
+        epsilon : DIMENSIONLESS
+            [$\epsilon$] Coefficient depending on [$f_y$], [$\epsilon = \sqrt{235 / f_y}$] with [$f_y$] in [$N/mm^2$] [-].
+        """
+        super().__init__()
+        self.epsilon = epsilon
+
+    @staticmethod
+    def _evaluate(
+        epsilon: DIMENSIONLESS,
+    ) -> DIMENSIONLESS:
+        """Evaluates the formula, for more information see the __init__ method."""
+        raise_if_less_or_equal_to_zero(epsilon=epsilon)
+
+        return 93.9 * epsilon
+
+    def latex(self, n: int = 3) -> LatexFormula:
+        """Returns LatexFormula object for the sub-formula of formulas 6.50 and 6.51."""
+        _equation: str = r"93.9 \cdot \epsilon"
+        _numeric_equation: str = latex_replace_symbols(
+            _equation,
+            {
+                r"\epsilon": f"{self.epsilon:.{n}f}",
+            },
+            False,
+        )
+        return LatexFormula(
+            return_symbol=r"\lambda_1",
+            result=f"{self:.{n}f}",
+            equation=_equation,
+            numeric_equation=_numeric_equation,
+            numeric_equation_with_units=_numeric_equation,
             comparison_operator_label="=",
             unit="-",
         )
