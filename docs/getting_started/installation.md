@@ -35,12 +35,12 @@ To install a specific version of Blueprints:
 
 === "pip"
     ```bash
-    pip install blue-prints==0.5.2
+    pip install blue-prints==0.8.0
     ```
 
 === "uv"
     ```bash
-    uv add blue-prints==0.5.2
+    uv add blue-prints==0.8.0
     ```
 
 !!! tip
