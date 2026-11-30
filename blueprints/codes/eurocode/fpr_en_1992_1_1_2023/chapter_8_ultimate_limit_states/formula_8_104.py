@@ -8,8 +8,8 @@ from blueprints.validations import raise_if_negative
 
 
 class Form8Dot104PunchingShearStressResistanceWithShearReinforcement(Formula):
-    r"""Class representing formula 8.104 for the calculation of the shear stress resistance of planar members
-    with shear reinforcement subjected to concentrated forces.
+    r"""Class representing formula 8.104 for the calculation of the shear stress resistance of slabs with shear
+    reinforcement.
 
     The standard writes this as an expression bounded from below by [$\rho_w \cdot f_{ywd}$], which is
     implemented as the maximum of the two.
@@ -26,16 +26,15 @@ class Form8Dot104PunchingShearStressResistanceWithShearReinforcement(Formula):
         rho_w: DIMENSIONLESS,
         f_ywd: MPA,
     ) -> None:
-        r"""[$\tau_{Rd,cs}$] Shear stress resistance of planar members with shear reinforcement subjected to
-        concentrated forces [$MPa$].
+        r"""[$\tau_{Rd,cs}$] Shear stress resistance of slabs with shear reinforcement [$MPa$].
 
         FprEN 1992-1-1:2023 (E) art. 8.4.4(1) - Formula (8.104)
 
         Parameters
         ----------
         eta_c : DIMENSIONLESS
-            [$\eta_c$] Strength reduction coefficient for shear resistance [$\tau_{Rd,c}$] according to
-            Formula (8.105), see Form8Dot105StrengthReductionCoefficientForShearResistance [$-$].
+            [$\eta_c$] Strength reduction coefficient for punching shear resistance [$\tau_{Rd,c}$] according to
+            Formula (8.105), see Form8Dot105StrengthReductionCoefficientForPunchingShearResistance [$-$].
         tau_rd_c : MPA
             [$\tau_{Rd,c}$] Punching shear stress resistance of slabs without shear reinforcement according to
             Formula (8.94) [$MPa$].
@@ -45,7 +44,7 @@ class Form8Dot104PunchingShearStressResistanceWithShearReinforcement(Formula):
             [$-$].
         rho_w : DIMENSIONLESS
             [$\rho_w$] Shear reinforcement ratio at the investigated control perimeter according to
-            Formula (8.107), see Form8Dot107ShearReinforcementRatio [$-$].
+            Formula (8.107), see Form8Dot107ShearReinforcementRatioAtControlPerimeter [$-$].
         f_ywd : MPA
             [$f_{ywd}$] Design yield strength of the shear reinforcement [$MPa$].
         """

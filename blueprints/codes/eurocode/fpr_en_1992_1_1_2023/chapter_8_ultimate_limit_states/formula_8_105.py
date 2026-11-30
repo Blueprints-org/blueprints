@@ -7,9 +7,9 @@ from blueprints.type_alias import DIMENSIONLESS, MPA
 from blueprints.validations import raise_if_less_or_equal_to_zero, raise_if_negative
 
 
-class Form8Dot105StrengthReductionCoefficientForShearResistance(Formula):
+class Form8Dot105StrengthReductionCoefficientForPunchingShearResistance(Formula):
     r"""Class representing formula 8.105 for the calculation of the strength reduction coefficient for the
-    shear resistance [$\tau_{Rd,c}$].
+    punching shear resistance [$\tau_{Rd,c}$].
     """
 
     label = "8.105"
@@ -20,7 +20,7 @@ class Form8Dot105StrengthReductionCoefficientForShearResistance(Formula):
         tau_rd_c: MPA,
         tau_ed: MPA,
     ) -> None:
-        r"""[$\eta_c$] Strength reduction coefficient for shear resistance [$\tau_{Rd,c}$] [$-$].
+        r"""[$\eta_c$] Strength reduction coefficient for punching shear resistance [$\tau_{Rd,c}$] [$-$].
 
         FprEN 1992-1-1:2023 (E) art. 8.4.4(1) - Formula (8.105)
 

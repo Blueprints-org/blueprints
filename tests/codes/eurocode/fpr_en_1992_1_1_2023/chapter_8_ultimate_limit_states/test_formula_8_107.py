@@ -2,11 +2,13 @@
 
 import pytest
 
-from blueprints.codes.eurocode.fpr_en_1992_1_1_2023.chapter_8_ultimate_limit_states.formula_8_107 import Form8Dot107ShearReinforcementRatio
+from blueprints.codes.eurocode.fpr_en_1992_1_1_2023.chapter_8_ultimate_limit_states.formula_8_107 import (
+    Form8Dot107ShearReinforcementRatioAtControlPerimeter,
+)
 from blueprints.validations import LessOrEqualToZeroError, NegativeValueError
 
 
-class TestForm8Dot107ShearReinforcementRatio:
+class TestForm8Dot107ShearReinforcementRatioAtControlPerimeter:
     """Validation for formula 8.107 from FprEN 1992-1-1:2023."""
 
     def test_evaluation(self) -> None:
@@ -17,7 +19,7 @@ class TestForm8Dot107ShearReinforcementRatio:
         s_t = 200.0
 
         # Object to test
-        formula = Form8Dot107ShearReinforcementRatio(a_sw=a_sw, s_r=s_r, s_t=s_t)
+        formula = Form8Dot107ShearReinforcementRatioAtControlPerimeter(a_sw=a_sw, s_r=s_r, s_t=s_t)
 
         # Expected result, manually calculated
         manually_calculated_result = 0.0026167  # -
@@ -37,7 +39,7 @@ class TestForm8Dot107ShearReinforcementRatio:
     def test_raise_error_when_invalid_values_are_given(self, a_sw: float, s_r: float, s_t: float) -> None:
         """Test invalid values."""
         with pytest.raises((NegativeValueError, LessOrEqualToZeroError)):
-            Form8Dot107ShearReinforcementRatio(a_sw=a_sw, s_r=s_r, s_t=s_t)
+            Form8Dot107ShearReinforcementRatioAtControlPerimeter(a_sw=a_sw, s_r=s_r, s_t=s_t)
 
     @pytest.mark.parametrize(
         ("representation", "expected"),
@@ -61,7 +63,7 @@ class TestForm8Dot107ShearReinforcementRatio:
         s_t = 200.0
 
         # Object to test
-        latex = Form8Dot107ShearReinforcementRatio(a_sw=a_sw, s_r=s_r, s_t=s_t).latex()
+        latex = Form8Dot107ShearReinforcementRatioAtControlPerimeter(a_sw=a_sw, s_r=s_r, s_t=s_t).latex()
 
         actual = {
             "complete": latex.complete,

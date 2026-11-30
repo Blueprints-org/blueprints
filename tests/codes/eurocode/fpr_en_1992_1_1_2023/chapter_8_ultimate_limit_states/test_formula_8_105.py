@@ -3,12 +3,12 @@
 import pytest
 
 from blueprints.codes.eurocode.fpr_en_1992_1_1_2023.chapter_8_ultimate_limit_states.formula_8_105 import (
-    Form8Dot105StrengthReductionCoefficientForShearResistance,
+    Form8Dot105StrengthReductionCoefficientForPunchingShearResistance,
 )
 from blueprints.validations import LessOrEqualToZeroError, NegativeValueError
 
 
-class TestForm8Dot105StrengthReductionCoefficientForShearResistance:
+class TestForm8Dot105StrengthReductionCoefficientForPunchingShearResistance:
     """Validation for formula 8.105 from FprEN 1992-1-1:2023."""
 
     def test_evaluation(self) -> None:
@@ -18,7 +18,7 @@ class TestForm8Dot105StrengthReductionCoefficientForShearResistance:
         tau_ed = 1.2
 
         # Object to test
-        formula = Form8Dot105StrengthReductionCoefficientForShearResistance(tau_rd_c=tau_rd_c, tau_ed=tau_ed)
+        formula = Form8Dot105StrengthReductionCoefficientForPunchingShearResistance(tau_rd_c=tau_rd_c, tau_ed=tau_ed)
 
         # Expected result, manually calculated
         manually_calculated_result = 0.725  # -
@@ -36,7 +36,7 @@ class TestForm8Dot105StrengthReductionCoefficientForShearResistance:
     def test_raise_error_when_invalid_values_are_given(self, tau_rd_c: float, tau_ed: float) -> None:
         """Test invalid values."""
         with pytest.raises((NegativeValueError, LessOrEqualToZeroError)):
-            Form8Dot105StrengthReductionCoefficientForShearResistance(tau_rd_c=tau_rd_c, tau_ed=tau_ed)
+            Form8Dot105StrengthReductionCoefficientForPunchingShearResistance(tau_rd_c=tau_rd_c, tau_ed=tau_ed)
 
     @pytest.mark.parametrize(
         ("representation", "expected"),
@@ -59,7 +59,7 @@ class TestForm8Dot105StrengthReductionCoefficientForShearResistance:
         tau_ed = 1.2
 
         # Object to test
-        latex = Form8Dot105StrengthReductionCoefficientForShearResistance(tau_rd_c=tau_rd_c, tau_ed=tau_ed).latex()
+        latex = Form8Dot105StrengthReductionCoefficientForPunchingShearResistance(tau_rd_c=tau_rd_c, tau_ed=tau_ed).latex()
 
         actual = {
             "complete": latex.complete,

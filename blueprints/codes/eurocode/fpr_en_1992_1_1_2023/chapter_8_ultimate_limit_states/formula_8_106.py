@@ -45,8 +45,8 @@ class Form8Dot106StrengthReductionCoefficientForShearReinforcement(Formula):
             specification of concrete according to EN 206; where [$D_{max}$] is known it may replace
             [$D_{lower}$], see the NOTE 2 to 8.2.1(4) [$mm$].
         eta_c : DIMENSIONLESS
-            [$\eta_c$] Strength reduction coefficient for shear resistance [$\tau_{Rd,c}$] according to
-            Formula (8.105), see Form8Dot105StrengthReductionCoefficientForShearResistance [$-$].
+            [$\eta_c$] Strength reduction coefficient for punching shear resistance [$\tau_{Rd,c}$] according to
+            Formula (8.105), see Form8Dot105StrengthReductionCoefficientForPunchingShearResistance [$-$].
         k_pb : DIMENSIONLESS
             [$k_{pb}$] Punching shear gradient enhancement coefficient according to Formula (8.96), see
             Form8Dot96PunchingShearGradientEnhancementCoefficient [$-$].

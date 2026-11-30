@@ -7,7 +7,7 @@ from blueprints.type_alias import DIMENSIONLESS, MM, MM2
 from blueprints.validations import raise_if_less_or_equal_to_zero, raise_if_negative
 
 
-class Form8Dot107ShearReinforcementRatio(Formula):
+class Form8Dot107ShearReinforcementRatioAtControlPerimeter(Formula):
     r"""Class representing formula 8.107 for the calculation of the shear reinforcement ratio at the
     investigated control perimeter.
     """
@@ -31,7 +31,7 @@ class Form8Dot107ShearReinforcementRatio(Formula):
             [$A_{sw}$] Area of one leg of shear reinforcement [$mm^2$].
         s_r : MM
             [$s_r$] Radial spacing of shear reinforcement, [$s_r = \max(s_0 + s_1/2; s_1)$] where [$s_0$] and
-            [$s_1$] are defined in Figure 8.23 a) and should comply with 12.5.1 [$mm$].
+            [$s_1$] are defined in Figure 8.23 a) and should comply with art. 12.5.1 [$mm$].
         s_t : MM
             [$s_t$] Average tangential spacing of perimeters of shear reinforcement measured at the
             investigated control perimeter, the length of the investigated control perimeter divided by the
