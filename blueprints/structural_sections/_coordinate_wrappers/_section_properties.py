@@ -432,7 +432,7 @@ class SectionPropertiesYZ:
             rz_c=props.ry_c,
             i11_c=props.i11_c,
             i22_c=props.i22_c,
-            phi=_neg(props.phi),
+            phi=-180.0 - props.phi if props.phi is not None else None,
             z11_plus=props.z11_minus,
             z11_minus=props.z11_plus,
             z22_plus=props.z22_plus,
