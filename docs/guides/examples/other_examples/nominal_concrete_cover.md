@@ -1,8 +1,9 @@
 # Nominal Concrete Cover
 
 Calculating the nominal concrete cover is an important step in the design of reinforced concrete structures.
-The nominal concrete cover is the minimum thickness of concrete that separates the reinforcing steel from the environment.
-This thickness is necessary to protect the steel from corrosion and to ensure the durability of the structure.
+The concrete cover is the thickness of concrete that separates the reinforcing steel from the environment.
+It protects the steel from corrosion and ensures the durability of the structure.
+The nominal concrete cover is the value specified on the drawings: the minimum cover plus an allowance for deviation in execution (EN 1992-1-1:2004 art. 4.4.1.1).
 
 `Blueprints` provides a simple way to calculate the nominal concrete cover using EN 1992-1-1:2004.
 This example can be followed step by step by first importing the necessary classes and functions.

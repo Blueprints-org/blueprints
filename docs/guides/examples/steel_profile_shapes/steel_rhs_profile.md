@@ -21,11 +21,11 @@ print(f"Profile name: {rhs_profile.name}")
 
 ## 2. Apply a Corrosion Allowance (optional)
 
-You can specify a corrosion allowance for the inside and the outside of the tube separately using `with_corrosion()`.
+You can specify a corrosion allowance for the inside and the outside of the tube separately using `with_corrosion()`. It returns a new profile, so the standard profile used in the next steps stays unchanged.
 
 ```python exec="on" source="material-block" result="ansi" session="rhs"
-rhs_profile = rhs_profile.with_corrosion(corrosion_inside=1, corrosion_outside=2)
-print(f"Profile name: {rhs_profile.name}")
+corroded_rhs_profile = rhs_profile.with_corrosion(corrosion_inside=1, corrosion_outside=2)
+print(f"Profile name: {corroded_rhs_profile.name}")
 ```
 
 ## 3. Plot the Standard Profile

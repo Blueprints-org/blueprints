@@ -29,11 +29,11 @@ print(f"Profile name: {heb_profile.name}")
 
 ## 2. Apply a Corrosion Allowance (optional)
 
-You can specify a corrosion allowance for the profile using `with_corrosion()`.
+You can specify a corrosion allowance for the profile using `with_corrosion()`. It returns a new profile, so the standard profile used in the next steps stays unchanged.
 
 ```python exec="on" source="material-block" result="ansi" session="i_profile"
-heb_profile = heb_profile.with_corrosion(corrosion=1.5)
-print(f"Profile name: {heb_profile.name}")
+corroded_heb_profile = heb_profile.with_corrosion(corrosion=1.5)
+print(f"Profile name: {corroded_heb_profile.name}")
 ```
 
 ## 3. Plot the Standard Profile
