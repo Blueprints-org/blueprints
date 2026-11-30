@@ -9,6 +9,7 @@ from blueprints.checks.check_result import CheckResult
 from blueprints.codes.eurocode.en_1993_1_1_2005 import EN_1993_1_1_2005
 from blueprints.codes.eurocode.en_1993_1_1_2005.chapter_6_ultimate_limit_state import formula_6_17, formula_6_18, formula_6_18_sub_av, formula_6_19
 from blueprints.codes.formula import Formula
+from blueprints.structural_sections._coordinate_wrappers._coordinate_warning import suppress_coordinate_system_warning
 from blueprints.structural_sections.steel.profile_definitions.i_profile import IProfile
 from blueprints.structural_sections.steel.profile_definitions.rhs_profile import RHSProfile
 from blueprints.structural_sections.steel.steel_cross_section import SteelCrossSection
@@ -336,8 +337,9 @@ class CheckStrengthShearClass34:
         float
             The unit shear stress in N/mm².
         """
-        unit_stress = self.steel_cross_section.profile.unit_stress()
-        return float(np.max(np.abs(unit_stress["bp_sig_xyz_vz"] if self.axis == "Vz" else unit_stress["bp_sig_xyz_vy"])))
+        with suppress_coordinate_system_warning():
+            unit_stress = self.steel_cross_section.profile.unit_stress()
+            return float(np.max(np.abs(unit_stress["sig_xyz_vz"] if self.axis == "Vz" else unit_stress["sig_xyz_vy"])))
 
     def shear_stress(self) -> float:
         """Calculate the maximum shear stress in the steel cross-section using elastic theory.

@@ -11,6 +11,7 @@ from blueprints.codes.eurocode.en_1993_1_1_2005.chapter_6_ultimate_limit_state i
     formula_6_14,
 )
 from blueprints.codes.formula import Formula
+from blueprints.structural_sections._coordinate_wrappers._coordinate_warning import suppress_coordinate_system_warning
 from blueprints.structural_sections.steel.steel_cross_section import SteelCrossSection
 from blueprints.type_alias import DIMENSIONLESS, KNM
 from blueprints.unit_conversion import KNM_TO_NMM
@@ -102,7 +103,8 @@ class CheckStrengthBendingClass12:
 
         """
         props = self.steel_cross_section.profile.section_properties()
-        w = float(props.bp_syy or 0) if self.axis.lower() == "my" else float(props.bp_szz or 0)
+        with suppress_coordinate_system_warning():
+            w = float(props.syy or 0) if self.axis.lower() == "my" else float(props.szz or 0)
 
         f_y = self.steel_cross_section.yield_strength
         return formula_6_13.Form6Dot13MCRdClass1And2(w_pl=w, f_y=f_y, gamma_m0=self.gamma_m0)
@@ -260,14 +262,15 @@ class CheckStrengthBendingClass3:
 
         """
         props = self.steel_cross_section.profile.section_properties()
-        if self.axis.lower() == "my":
-            if props.bp_zyy_plus is None or props.bp_zyy_minus is None:
-                raise ValueError("Section properties bp_zyy_plus and bp_zyy_minus must not be None")
-            w = min(float(props.bp_zyy_plus), float(props.bp_zyy_minus))
-        else:
-            if props.bp_zzz_plus is None or props.bp_zzz_minus is None:
-                raise ValueError("Section properties bp_zzz_plus and bp_zzz_minus must not be None")
-            w = min(float(props.bp_zzz_plus), float(props.bp_zzz_minus))
+        with suppress_coordinate_system_warning():
+            if self.axis.lower() == "my":
+                if props.zyy_plus is None or props.zyy_minus is None:
+                    raise ValueError("Section properties zyy_plus and zyy_minus must not be None")
+                w = min(float(props.zyy_plus), float(props.zyy_minus))
+            else:
+                if props.zzz_plus is None or props.zzz_minus is None:
+                    raise ValueError("Section properties zzz_plus and zzz_minus must not be None")
+                w = min(float(props.zzz_plus), float(props.zzz_minus))
 
         f_y = self.steel_cross_section.yield_strength
         return formula_6_14.Form6Dot14MCRdClass3(w_el_min=w, f_y=f_y, gamma_m0=self.gamma_m0)

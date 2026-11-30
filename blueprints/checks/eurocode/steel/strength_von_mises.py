@@ -7,7 +7,8 @@ from matplotlib.figure import Figure, SubFigure
 
 from blueprints.checks.check_result import CheckResult
 from blueprints.codes.eurocode.en_1993_1_1_2005 import EN_1993_1_1_2005
-from blueprints.structural_sections import BPStressPost
+from blueprints.structural_sections import StressPostYZ
+from blueprints.structural_sections._coordinate_wrappers._coordinate_warning import suppress_coordinate_system_warning
 from blueprints.structural_sections.steel.steel_cross_section import SteelCrossSection
 from blueprints.type_alias import DIMENSIONLESS, KN, KNM
 from blueprints.utils.report import Report
@@ -112,12 +113,12 @@ class CheckStrengthVonMises:
         """
         raise_if_less_or_equal_to_zero(gamma_m0=self.gamma_m0, yield_strength=self.steel_cross_section.yield_strength)
 
-    def _calculate_stress_post(self) -> BPStressPost:
+    def _calculate_stress_post(self) -> StressPostYZ:
         """Calculate the stress distribution in the cross-section for the applied internal forces.
 
         Returns
         -------
-        BPStressPost
+        StressPostYZ
             The stress distribution result object, expressed in the Blueprints coordinate system.
         """
         return self.steel_cross_section.profile.calculate_stress(
@@ -142,8 +143,9 @@ class CheckStrengthVonMises:
         """
         stress_post = self._calculate_stress_post()
 
-        stress_data = stress_post.get_stress()[0]
-        von_mises = stress_data["bp_sig_vm"]
+        with suppress_coordinate_system_warning():
+            stress_data = stress_post.get_stress()[0]
+        von_mises = stress_data["sig_vm"]
         # Return the maximum von Mises stress
         return float(np.max(np.abs(von_mises)))
 

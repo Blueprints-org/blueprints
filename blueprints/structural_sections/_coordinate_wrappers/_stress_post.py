@@ -41,6 +41,8 @@ import numpy as np
 import numpy.typing as npt
 from matplotlib.ticker import FuncFormatter
 
+from blueprints.structural_sections._coordinate_wrappers._coordinate_warning import coordinate_system_warning
+
 if TYPE_CHECKING:
     import matplotlib.axes
     from sectionproperties.analysis.section import MaterialGroup, Section
@@ -110,7 +112,7 @@ def _invalid_label(label: str, valid: dict[str, Any]) -> ValueError:
     return ValueError(f"Unknown stress '{label}'. Choose one of: {', '.join(valid)}.")
 
 
-class BPStressPost:
+class StressPostYZ:
     """Wrapper for StressPost results expressed in the Blueprints coordinate system.
 
     This class wraps the :class:`sectionproperties.post.stress_post.StressPost` object
@@ -129,7 +131,7 @@ class BPStressPost:
     """
 
     def __init__(self, stress_post: SpStressPost) -> None:
-        """Initialize the BPStressPost wrapper.
+        """Initialize the StressPostYZ wrapper.
 
         Parameters
         ----------
@@ -138,6 +140,7 @@ class BPStressPost:
         """
         self._sp_stress_post = stress_post
 
+    @coordinate_system_warning
     def get_stress(self) -> list[dict[str, str | npt.NDArray[np.float64]]]:
         """Return the stresses within each material in Blueprints coordinate system.
 
@@ -162,32 +165,32 @@ class BPStressPost:
 
         The following keys are available in each dictionary:
 
-        - ``"bp_material"`` - material name
-        - ``"bp_sig_xx_n"`` - normal stress σ_xx,N from axial load N
-        - ``"bp_sig_xx_my"`` - normal stress σ_xx,My from bending moment My
-        - ``"bp_sig_xx_mz"`` - normal stress σ_xx,Mz from bending moment Mz
-        - ``"bp_sig_xx_m11"`` - normal stress σ_xx,M11 from bending moment M11
-        - ``"bp_sig_xx_m22"`` - normal stress σ_xx,M22 from bending moment M22
-        - ``"bp_sig_xx_m"`` - normal stress σ_xx,ΣM from all bending moments
-        - ``"bp_sig_xy_mx"`` - y component of shear stress σ_xy,Mx from torsion Mx
-        - ``"bp_sig_xz_mx"`` - z component of shear stress σ_xz,Mx from torsion Mx
-        - ``"bp_sig_xyz_mx"`` - resultant shear stress σ_xyz,Mx from torsion Mx
-        - ``"bp_sig_xy_vy"`` - y component of shear stress σ_xy,Vy from shear force Vy
-        - ``"bp_sig_xz_vy"`` - z component of shear stress σ_xz,Vy from shear force Vy
-        - ``"bp_sig_xyz_vy"`` - resultant shear stress σ_xyz,Vy from shear force Vy
-        - ``"bp_sig_xy_vz"`` - y component of shear stress σ_xy,Vz from shear force Vz
-        - ``"bp_sig_xz_vz"`` - z component of shear stress σ_xz,Vz from shear force Vz
-        - ``"bp_sig_xyz_vz"`` - resultant shear stress σ_xyz,Vz from shear force Vz
-        - ``"bp_sig_xy_v"`` - y component of shear stress σ_xy,ΣV from all shear forces
-        - ``"bp_sig_xz_v"`` - z component of shear stress σ_xz,ΣV from all shear forces
-        - ``"bp_sig_xyz_v"`` - resultant shear stress σ_xyz,ΣV from all shear forces
-        - ``"bp_sig_xx"`` - combined normal stress σ_xx from all actions
-        - ``"bp_sig_xy"`` - y component of shear stress σ_xy from all actions
-        - ``"bp_sig_xz"`` - z component of shear stress σ_xz from all actions
-        - ``"bp_sig_xyz"`` - resultant shear stress σ_xyz from all actions
-        - ``"bp_sig_11"`` - major principal stress σ_11 from all actions
-        - ``"bp_sig_33"`` - minor principal stress σ_33 from all actions
-        - ``"bp_sig_vm"`` - von Mises stress σ_vM from all actions
+        - ``"material"`` - material name
+        - ``"sig_xx_n"`` - normal stress σ_xx,N from axial load N
+        - ``"sig_xx_my"`` - normal stress σ_xx,My from bending moment My
+        - ``"sig_xx_mz"`` - normal stress σ_xx,Mz from bending moment Mz
+        - ``"sig_xx_m11"`` - normal stress σ_xx,M11 from bending moment M11
+        - ``"sig_xx_m22"`` - normal stress σ_xx,M22 from bending moment M22
+        - ``"sig_xx_m"`` - normal stress σ_xx,ΣM from all bending moments
+        - ``"sig_xy_mx"`` - y component of shear stress σ_xy,Mx from torsion Mx
+        - ``"sig_xz_mx"`` - z component of shear stress σ_xz,Mx from torsion Mx
+        - ``"sig_xyz_mx"`` - resultant shear stress σ_xyz,Mx from torsion Mx
+        - ``"sig_xy_vy"`` - y component of shear stress σ_xy,Vy from shear force Vy
+        - ``"sig_xz_vy"`` - z component of shear stress σ_xz,Vy from shear force Vy
+        - ``"sig_xyz_vy"`` - resultant shear stress σ_xyz,Vy from shear force Vy
+        - ``"sig_xy_vz"`` - y component of shear stress σ_xy,Vz from shear force Vz
+        - ``"sig_xz_vz"`` - z component of shear stress σ_xz,Vz from shear force Vz
+        - ``"sig_xyz_vz"`` - resultant shear stress σ_xyz,Vz from shear force Vz
+        - ``"sig_xy_v"`` - y component of shear stress σ_xy,ΣV from all shear forces
+        - ``"sig_xz_v"`` - z component of shear stress σ_xz,ΣV from all shear forces
+        - ``"sig_xyz_v"`` - resultant shear stress σ_xyz,ΣV from all shear forces
+        - ``"sig_xx"`` - combined normal stress σ_xx from all actions
+        - ``"sig_xy"`` - y component of shear stress σ_xy from all actions
+        - ``"sig_xz"`` - z component of shear stress σ_xz from all actions
+        - ``"sig_xyz"`` - resultant shear stress σ_xyz from all actions
+        - ``"sig_11"`` - major principal stress σ_11 from all actions
+        - ``"sig_33"`` - minor principal stress σ_33 from all actions
+        - ``"sig_vm"`` - von Mises stress σ_vM from all actions
         """
         # Get stress from sectionproperties
         sp_stress_list = self._sp_stress_post.get_stress()
@@ -202,46 +205,46 @@ class BPStressPost:
             # bp_z <-> sp_y (vertical)
             #
             # For stress components:
-            # bp_sig_xx (bp) <-> sig_zz (sp) - normal stress in longitudinal direction
-            # bp_sig_xy (bp) <-> -sig_zx (sp) - shear stress xy component (sign flipped)
-            # bp_sig_xz (bp) <-> sig_zy (sp) - shear stress xz component
-            # bp_sig_xyz (bp) <-> sig_zxy (sp) - resultant shear stress magnitude (unchanged)
+            # sig_xx (bp) <-> sig_zz (sp) - normal stress in longitudinal direction
+            # sig_xy (bp) <-> -sig_zx (sp) - shear stress xy component (sign flipped)
+            # sig_xz (bp) <-> sig_zy (sp) - shear stress xz component
+            # sig_xyz (bp) <-> sig_zxy (sp) - resultant shear stress magnitude (unchanged)
 
             bp_stress = {
-                "bp_material": sp_stress["material"],
+                "material": sp_stress["material"],
                 # Normal stresses from axial force and bending
-                "bp_sig_xx_n": sp_stress["sig_zz_n"],
-                "bp_sig_xx_my": sp_stress["sig_zz_mxx"],  # My (bp) = Mxx (sp)
-                "bp_sig_xx_mz": sp_stress["sig_zz_myy"],  # Mz (bp) = Myy (sp)
-                "bp_sig_xx_m11": sp_stress["sig_zz_m11"],
-                "bp_sig_xx_m22": sp_stress["sig_zz_m22"],
-                "bp_sig_xx_m": sp_stress["sig_zz_m"],
+                "sig_xx_n": sp_stress["sig_zz_n"],
+                "sig_xx_my": sp_stress["sig_zz_mxx"],  # My (bp) = Mxx (sp)
+                "sig_xx_mz": sp_stress["sig_zz_myy"],  # Mz (bp) = Myy (sp)
+                "sig_xx_m11": sp_stress["sig_zz_m11"],
+                "sig_xx_m22": sp_stress["sig_zz_m22"],
+                "sig_xx_m": sp_stress["sig_zz_m"],
                 # Shear stresses from torsion Mx (bp) = Mzz (sp)
-                "bp_sig_xy_mx": _neg_array(sp_stress["sig_zx_mzz"]),
-                "bp_sig_xz_mx": sp_stress["sig_zy_mzz"],
-                "bp_sig_xyz_mx": sp_stress["sig_zxy_mzz"],
+                "sig_xy_mx": _neg_array(sp_stress["sig_zx_mzz"]),
+                "sig_xz_mx": sp_stress["sig_zy_mzz"],
+                "sig_xyz_mx": sp_stress["sig_zxy_mzz"],
                 # Shear stresses from shear force Vy (bp) = Vx (sp, but sign flipped)
-                "bp_sig_xy_vy": _neg_array(sp_stress["sig_zx_vx"]),
-                "bp_sig_xz_vy": sp_stress["sig_zy_vx"],
-                "bp_sig_xyz_vy": sp_stress["sig_zxy_vx"],
+                "sig_xy_vy": _neg_array(sp_stress["sig_zx_vx"]),
+                "sig_xz_vy": sp_stress["sig_zy_vx"],
+                "sig_xyz_vy": sp_stress["sig_zxy_vx"],
                 # Shear stresses from shear force Vz (bp) = Vy (sp)
-                "bp_sig_xy_vz": _neg_array(sp_stress["sig_zx_vy"]),
-                "bp_sig_xz_vz": sp_stress["sig_zy_vy"],
-                "bp_sig_xyz_vz": sp_stress["sig_zxy_vy"],
+                "sig_xy_vz": _neg_array(sp_stress["sig_zx_vy"]),
+                "sig_xz_vz": sp_stress["sig_zy_vy"],
+                "sig_xyz_vz": sp_stress["sig_zxy_vy"],
                 # Combined shear stresses from all shear forces
-                "bp_sig_xy_v": _neg_array(sp_stress["sig_zx_v"]),
-                "bp_sig_xz_v": sp_stress["sig_zy_v"],
-                "bp_sig_xyz_v": sp_stress["sig_zxy_v"],
+                "sig_xy_v": _neg_array(sp_stress["sig_zx_v"]),
+                "sig_xz_v": sp_stress["sig_zy_v"],
+                "sig_xyz_v": sp_stress["sig_zxy_v"],
                 # Combined stresses from all actions
-                "bp_sig_xx": sp_stress["sig_zz"],
-                "bp_sig_xy": _neg_array(sp_stress["sig_zx"]),
-                "bp_sig_xz": sp_stress["sig_zy"],
-                "bp_sig_xyz": sp_stress["sig_zxy"],
+                "sig_xx": sp_stress["sig_zz"],
+                "sig_xy": _neg_array(sp_stress["sig_zx"]),
+                "sig_xz": sp_stress["sig_zy"],
+                "sig_xyz": sp_stress["sig_zxy"],
                 # Principal stresses (invariant under coordinate transformation)
-                "bp_sig_11": sp_stress["sig_11"],
-                "bp_sig_33": sp_stress["sig_33"],
+                "sig_11": sp_stress["sig_11"],
+                "sig_33": sp_stress["sig_33"],
                 # von Mises stress (invariant under coordinate transformation)
-                "bp_sig_vm": sp_stress["sig_vm"],
+                "sig_vm": sp_stress["sig_vm"],
             }
 
             bp_stress_list.append(bp_stress)
