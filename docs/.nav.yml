@@ -11,11 +11,11 @@ nav:
       - guides/examples/index.md
       - Steel Profile shapes:
         - guides/examples/steel_profile_shapes/index.md
-        - CHS: guides/examples/steel_profile_shapes/steel_chs_profile.ipynb
-        - I: guides/examples/steel_profile_shapes/steel_i_profile.ipynb
-        - RHS: guides/examples/steel_profile_shapes/steel_rhs_profile.ipynb
-        - Steel Strip: guides/examples/steel_profile_shapes/steel_strip_profile.ipynb
-        - LNP: guides/examples/steel_profile_shapes/steel_lnp_profile.ipynb
+        - CHS: guides/examples/steel_profile_shapes/steel_chs_profile.md
+        - I: guides/examples/steel_profile_shapes/steel_i_profile.md
+        - RHS: guides/examples/steel_profile_shapes/steel_rhs_profile.md
+        - Steel Strip: guides/examples/steel_profile_shapes/steel_strip_profile.md
+        - LNP: guides/examples/steel_profile_shapes/steel_lnp_profile.md
         - Z: guides/examples/steel_profile_shapes/steel_sheetpile_z_profile.md
         - U: guides/examples/steel_profile_shapes/steel_sheetpile_u_profile.md
 
