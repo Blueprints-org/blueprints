@@ -59,10 +59,8 @@ docs = [
     "mkdocs-open-in-new-tab ~= 1.0.8",
     "mkdocs-git-revision-date-localized-plugin>=1.4.7,<1.7.0",
     "mkdocstrings[python]>=0.29.1,<1.1.0",
-    "mkdocs-gen-files>=0.5,<0.7",
     "mkdocs-api-autonav>=0.4.0,<0.5.0",
     "mkdocs-awesome-nav>=3.1.2,<3.4.0",
-    "natsort ~= 8.4.0",
     "markdown-exec[ansi]>=1.11.0",
 ]
 test = [

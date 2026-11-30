@@ -68,9 +68,6 @@ plugins:
   - search
   - open-in-new-tab
   - markdown-exec # https://pawamoy.github.io/markdown-exec/
-  - gen-files:
-      scripts:
-        - docs/_scripts/generate_index.py
   - api-autonav:
       modules: [blueprints]
       api_root_uri: API reference
