@@ -2,6 +2,10 @@ site_name: "Blueprints"
 site_url: !ENV READTHEDOCS_CANONICAL_URL
 repo_url: https://github.com/Blueprints-org/blueprints
 
+# README.md is included on the home page but lives outside docs/
+watch:
+  - README.md
+
 extra_css:
   - assets/stylesheets/extra.css
   - assets/stylesheets/readthedocs.css
@@ -12,12 +16,14 @@ extra_javascript:
   - https://unpkg.com/katex@0/dist/katex.min.js
   - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
   - assets/javascripts/readthedocs.js
-  - assets/javascripts/notebook_examples.js
+  - assets/javascripts/open_in_new_tab.js
 
-copyright: "2025 &copy; Blueprints"
+copyright: "2026 &copy; Blueprints"
 
 theme:
   name: material
+  # Zensical defaults to its new "modern" look; "classic" keeps the Material for MkDocs look
+  variant: classic
   logo: assets/images/logo-dark-mode.png
   favicon: assets/images/favicon.ico
   custom_dir: docs/_overrides
@@ -67,13 +73,11 @@ theme:
 
 plugins:
   - search
-  - open-in-new-tab
   - markdown-exec # https://pawamoy.github.io/markdown-exec/
-  - gen-files:
-      scripts:
-        - docs/_scripts/generate_reference_pages.py
-        - docs/_scripts/generate_index.py
-        - docs/_scripts/generate_notebook_code.py
+  - api-autonav:
+      modules: [blueprints]
+      api_root_uri: API reference
+      nav_section_title: API reference
   - mkdocstrings:
       handlers:
         python:
@@ -101,11 +105,6 @@ plugins:
             docstring_section_style: list
             show_if_no_docstring: false
   - awesome-nav
-  - mkdocs-jupyter:
-      include: ["*.ipynb"]
-      execute: true
-      include_source: True
-      ignore_h1_titles: True
 
 markdown_extensions: 
   - pymdownx.highlight:
@@ -137,3 +136,7 @@ extra:
       link: https://www.linkedin.com/company/blueprints-org
     - icon: fontawesome/brands/github
       link: https://github.com/Blueprints-org/blueprints
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/hBZBqegEzA
+    - icon: fontawesome/brands/youtube
+      link: https://www.youtube.com/@BlueprintsOrg

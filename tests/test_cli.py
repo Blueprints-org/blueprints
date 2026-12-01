@@ -752,15 +752,14 @@ def test_docs_command() -> None:
         mock_run.assert_called_once()
 
 
-def test_docs_command_calls_mkdocs() -> None:
-    """Test that docs command calls mkdocs serve with livereload."""
+def test_docs_command_calls_zensical() -> None:
+    """Test that docs command calls zensical serve."""
     with patch("blueprints.cli.run_command") as mock_run:
         cli.docs()
         # Get the command that was passed to run_command
         call_args = mock_run.call_args[0][0]
-        assert "mkdocs" in call_args
+        assert "zensical" in call_args
         assert "serve" in call_args
-        assert "--livereload" in call_args
 
 
 # Tests for Main App Entry Point

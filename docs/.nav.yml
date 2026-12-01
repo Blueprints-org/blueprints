@@ -11,23 +11,23 @@ nav:
       - guides/examples/index.md
       - Steel Profile shapes:
         - guides/examples/steel_profile_shapes/index.md
-        - CHS: guides/examples/steel_profile_shapes/steel_chs_profile.ipynb
-        - I: guides/examples/steel_profile_shapes/steel_i_profile.ipynb
-        - RHS: guides/examples/steel_profile_shapes/steel_rhs_profile.ipynb
-        - Steel Strip: guides/examples/steel_profile_shapes/steel_strip_profile.ipynb
-        - LNP: guides/examples/steel_profile_shapes/steel_lnp_profile.ipynb
+        - CHS: guides/examples/steel_profile_shapes/steel_chs_profile.md
+        - I: guides/examples/steel_profile_shapes/steel_i_profile.md
+        - RHS: guides/examples/steel_profile_shapes/steel_rhs_profile.md
+        - Steel Strip: guides/examples/steel_profile_shapes/steel_strip_profile.md
+        - LNP: guides/examples/steel_profile_shapes/steel_lnp_profile.md
         - Z: guides/examples/steel_profile_shapes/steel_sheetpile_z_profile.md
         - U: guides/examples/steel_profile_shapes/steel_sheetpile_u_profile.md
 
       - Reinforced Concrete Cross Sections:
         - guides/examples/reinforced_concrete_sections/index.md
-        - Circular: guides/examples/reinforced_concrete_sections/circular_reinforced_concrete_cross_section.ipynb
-        - Circular (Custom): guides/examples/reinforced_concrete_sections/circular_custom_reinforced_concrete_cross_section.ipynb
-        - Rectangular: guides/examples/reinforced_concrete_sections/rectangular_reinforced_concrete_cross_section.ipynb
-        - Rectangular (Custom): guides/examples/reinforced_concrete_sections/rectangular_custom_reinforced_concrete_cross_section.ipynb
+        - Circular: guides/examples/reinforced_concrete_sections/circular_reinforced_concrete_cross_section.md
+        - Circular (Custom): guides/examples/reinforced_concrete_sections/circular_custom_reinforced_concrete_cross_section.md
+        - Rectangular: guides/examples/reinforced_concrete_sections/rectangular_reinforced_concrete_cross_section.md
+        - Rectangular (Custom): guides/examples/reinforced_concrete_sections/rectangular_custom_reinforced_concrete_cross_section.md
       - Other Examples:
         - guides/examples/other_examples/index.md
-        - Nominal Concrete Cover: guides/examples/other_examples/nominal_concrete_cover.ipynb
+        - Nominal Concrete Cover: guides/examples/other_examples/nominal_concrete_cover.md
     - Concepts:
       - guides/concepts/index.md
       - Library Organization: guides/concepts/library_organization.md
@@ -55,17 +55,20 @@ nav:
           - EN 1993-5:2007 (Steel Piling):
             - Formulas: guides/concepts/codes/eurocode/en_1993_5_2007/formulas.md
             - Tables: guides/concepts/codes/eurocode/en_1993_5_2007/tables.md
+          - EN 1993-1-1:2022 (Steel): guides/concepts/codes/eurocode/en_1993_1_1_2022/formulas.md
           - EN 1995-1-1:2004 (Timber): guides/concepts/codes/eurocode/en_1995_1_1_2004/formulas.md
           - EN 1995-1-1:2023 (Timber): guides/concepts/codes/eurocode/en_1995_1_1_2023/formulas.md
+          - EN 1995-1-1:2025 (Timber): guides/concepts/codes/eurocode/en_1995_1_1_2025/formulas.md
+          - EN 338:2016 (Timber Strength Classes): guides/concepts/codes/eurocode/en_338_2016/tables.md
+          - FprEN 1992-1-1:2023 (Concrete):
+            - Formulas: guides/concepts/codes/eurocode/fpr_en_1992_1_1_2023/formulas.md
+            - Tables: guides/concepts/codes/eurocode/fpr_en_1992_1_1_2023/tables.md
           - NEN 9997-1+C2:2017 (Geotechnical):
             - Formulas: guides/concepts/codes/eurocode/nen_9997_1_c2_2017/formulas.md
             - Tables: guides/concepts/codes/eurocode/nen_9997_1_c2_2017/tables.md
           - NEN-EN 1992-1-1:2020 (Concrete):
             - Formulas: guides/concepts/codes/eurocode/nen_en_1992_1_1_2020/formulas.md
             - Tables: guides/concepts/codes/eurocode/nen_en_1992_1_1_2020/tables.md
-          - NEN-EN 1993-1-1:2006 (Steel):
-              - Formulas: guides/concepts/codes/eurocode/nen_en_1993_1_1_2006/formulas.md
-              - Tables: guides/concepts/codes/eurocode/nen_en_1993_1_1_2006/tables.md
         - CUR Standards:
           - guides/concepts/codes/cur/index.md
           - CUR 228: guides/concepts/codes/cur/cur_228/formulas.md

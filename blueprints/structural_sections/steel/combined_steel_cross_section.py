@@ -21,7 +21,8 @@ class CombinedSteelCrossSection:
     steel_cross_sections : tuple[SteelCrossSection, ...]
         A tuple of SteelCrossSection instances.
 
-    Usage example:
+    Examples
+    --------
     >>> from blueprints.structural_sections.steel.combined_steel_cross_section import CombinedSteelCrossSection
     >>> from blueprints.structural_sections.steel.steel_cross_section import SteelCrossSection
     >>>
