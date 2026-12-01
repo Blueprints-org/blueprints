@@ -31,7 +31,7 @@ class TestFatigueStrengthCurve:
             (
                 FatigueStrengthCurve.FIG_8_3,
                 StressType.NORMAL,
-                "Lattice girder joints of hollow sections, Table 10.8 (Figure 8.3)",
+                "Welded joints of structural hollow sections, Table 10.8 and Table 10.7 details 6 (partly) and 7 (Figure 8.3)",
                 5.0,
                 1e7,
                 9.0,
@@ -215,7 +215,7 @@ class TestFig8NominalStressRange:
             (FatigueStrengthCurve.FIG_8_2A, 160.0, 5e6, 117.88901),  # N_D boundary -> Δσ_D
             (FatigueStrengthCurve.FIG_8_2A, 160.0, 2e7, 89.34316),  # second branch (slope m2), N_D < N < N_L
             (FatigueStrengthCurve.FIG_8_2A, 160.0, 1e8, 64.75411),  # N_L boundary -> Δσ_L
-            (FatigueStrengthCurve.FIG_8_2A, 160.0, 5e8, 64.75411),  # cut-off, N > N_L -> Δσ_L (constant)
+            (FatigueStrengthCurve.FIG_8_2A, 160.0, 5e8, 64.75411),  # beyond N_L -> Δσ_L (constant)
             (FatigueStrengthCurve.FIG_8_1A, 160.0, 1e8, 103.59661),  # slope m2 = 9, N_L boundary -> Δσ_L = 0.647·Δσ_C
             (FatigueStrengthCurve.FIG_8_2B, 63.0, 1e8, 23.24612),  # N_D = 1e7, second branch down to Δσ_L = 0.369·Δσ_C
             (FatigueStrengthCurve.FIG_8_3, 160.0, 1e8, 89.78729),  # slope m1 = 5, m2 = 9 -> Δσ_L = 0.561·Δσ_C
@@ -383,13 +383,15 @@ class TestFig8NumberOfCycles:
     @pytest.mark.parametrize(
         ("curve", "delta_sigma_c", "delta_sigma_r"),
         [
-            (FatigueStrengthCurve.FIG_8_2A, 160.0, 60.0),  # below the cut-off limit Δσ_L = 64.75
+            (FatigueStrengthCurve.FIG_8_2A, 160.0, 60.0),  # below the variable amplitude fatigue limit Δσ_L = 64.75
             (FatigueStrengthCurve.FIG_8_2A, 160.0, 0.0),  # a zero stress range never accumulates damage
             (FatigueStrengthCurve.FIG_8_4, 100.0, 40.0),  # shear, below the fatigue limit Δτ_D = 45.73
         ],
     )
-    def test_infinite_life_below_cutoff(self, curve: FatigueStrengthCurve, delta_sigma_c: float, delta_sigma_r: float) -> None:
-        """Below the cut-off limit (or below Δτ_D for shear) the life is infinite, i.e. no fatigue damage."""
+    def test_infinite_life_below_variable_amplitude_fatigue_limit(
+        self, curve: FatigueStrengthCurve, delta_sigma_c: float, delta_sigma_r: float
+    ) -> None:
+        """Below Δσ_L (Δτ_L = Δτ_D for shear) the life is infinite, i.e. no fatigue damage."""
         n_r = Fig8NumberOfCycles(delta_sigma_r=delta_sigma_r, delta_sigma_c=delta_sigma_c, curve=curve)
 
         assert math.isinf(n_r)
@@ -406,7 +408,7 @@ class TestFig8NumberOfCycles:
         [
             (201.587, "C", 3.0, 160.0, 2e6),  # first branch, anchored at the detail category
             (89.343, "D", 5.0, 117.889, 5e6),  # second branch, anchored at the constant amplitude fatigue limit
-            (60.0, "L", None, 64.754, 1e8),  # below the cut-off limit, anchored at the cut-off point
+            (60.0, "L", None, 64.754, 1e8),  # below Δσ_L, anchored at the variable amplitude fatigue limit
         ],
     )
     def test_detailed_result_reports_governing_branch(
@@ -427,7 +429,7 @@ class TestFig8NumberOfCycles:
         assert detail["n_ref"] == pytest.approx(expected_n_ref)
         assert detail["n_r"] == float(n_r)
 
-    def test_stress_range_read_beyond_the_cut_off_maps_back_to_n_l(self) -> None:
+    def test_stress_range_read_beyond_n_l_maps_back_to_n_l(self) -> None:
         """Past N_L the curve is flat, so the two directions stop being inverses: any N > N_L reads Δσ_L, which maps back to N_L."""
         curve = FatigueStrengthCurve.FIG_8_2A
         delta_sigma_l = float(Fig8NominalStressRange(delta_sigma_c=160.0, curve=curve, n_cycles=5e8))
@@ -436,24 +438,23 @@ class TestFig8NumberOfCycles:
 
         assert n_r == pytest.approx(expected=curve.n_l, rel=1e-9)
 
-    def test_detailed_result_shear_curve_anchors_at_fatigue_limit_below_cutoff(self) -> None:
-        """For the single-slope shear curve, the cut-off anchor is the constant amplitude fatigue limit (Δτ_D, N_D).
+    def test_detailed_result_shear_curve_anchors_at_fatigue_limit(self) -> None:
+        """For the single-slope shear curve (Figure 8.4) N_D = N_L, so Δτ_L = Δτ_D (Table 8.2).
 
-        Unlike a normal curve, the shear curve (Figure 8.4) has no separate cut-off limit Δτ_L: its fatigue limit
-        Δτ_D doubles as the cut-off. So below Δτ_D the life is infinite and the detailed result reports the fatigue
-        limit point itself as the governing reference (point "L", slope None, N_ref = N_D rather than N_L).
+        Below that limit the life is infinite, and the detailed result reports the limit point (Δτ_L, N_L) as the
+        governing reference, with point "L" and no slope.
         """
         curve = FatigueStrengthCurve.FIG_8_4
         detail = Fig8NumberOfCycles(delta_sigma_r=40.0, delta_sigma_c=100.0, curve=curve).detailed_result
 
         assert detail["reference_point"] == "L"
         assert detail["m"] is None
-        assert detail["delta_sigma_ref"] == pytest.approx(45.730505, rel=1e-6)  # Δτ_D, doubling as the cut-off
-        assert detail["n_ref"] == pytest.approx(curve.n_d)  # the fatigue limit cycle number N_D = 1e8, not a separate N_L
+        assert detail["delta_sigma_ref"] == pytest.approx(45.730505, rel=1e-6)  # Δτ_L = Δτ_D = 0.457 · Δτ_C
+        assert detail["n_ref"] == pytest.approx(1e8)  # N_D = N_L = 1e8
         assert math.isinf(detail["n_r"])
 
-    def test_detailed_result_normal_curve_anchors_at_cutoff_limit(self) -> None:
-        """For a two-branch curve the cut-off anchor is the cut-off limit itself (Δσ_L, N_L)."""
+    def test_detailed_result_normal_curve_anchors_at_variable_amplitude_fatigue_limit(self) -> None:
+        """For a two-branch curve the anchor below the curve is the variable amplitude fatigue limit itself (Δσ_L, N_L)."""
         curve = FatigueStrengthCurve.FIG_8_2A
         detail = Fig8NumberOfCycles(delta_sigma_r=60.0, delta_sigma_c=160.0, curve=curve).detailed_result
 
@@ -557,7 +558,10 @@ class TestConstantAmplitudeLoading:
     def test_number_of_cycles_at_constant_amplitude_fatigue_limit(self) -> None:
         """At Δσ_D itself the first branch still governs, so N_R = N_D."""
         n_r = Fig8NumberOfCycles(
-            delta_sigma_r=117.88901, delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_8_2A, loading=LoadingType.CONSTANT_AMPLITUDE
+            delta_sigma_r=float(Fig8ConstantAmplitudeFatigueLimit(delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_8_2A)),
+            delta_sigma_c=160.0,
+            curve=FatigueStrengthCurve.FIG_8_2A,
+            loading=LoadingType.CONSTANT_AMPLITUDE,
         )
 
         assert float(n_r) == pytest.approx(expected=5e6, rel=1e-5)

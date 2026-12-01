@@ -48,13 +48,32 @@ class FatigueStrengthCurve(Enum):
 
     Every member is defined as a tuple ``(stress_type, description, m1, n_d, m2, n_l)``. For shear
     (Figure 8.4) there is a single slope and [$N_D = N_L$], so ``m2`` is ``None``.
+
+    The curve follows from the constructional detail in Tables 10.1 - 10.11, see 8.1(2) - 8.1(6):
+
+    - Figure 8.1a: plain member details 1 - 5 of Table 10.1, preloaded bolted details and bolted details with
+      drilled or reamed holes of Table 10.2,
+    - Figure 8.1b: bolted details of Table 10.2 with holes thermally cut or punched without subsequent reaming,
+      and bolt detail 6 of Table 10.2,
+    - Figures 8.2a and 8.2b: welded details of Tables 10.3 - 10.11, except details 6 (partly) and 7 of Table 10.7
+      and except Table 10.8; Figure 8.2a for detail category 71 and above, Figure 8.2b below 71,
+    - Figure 8.3: welded joints of structural hollow sections in Table 10.8, including details 6 (partly) and 7
+      of Table 10.7,
+    - Figure 8.4: details subject to shear stress ranges.
     """
 
     FIG_8_1A = (StressType.NORMAL, "Non-welded details, light notch effect (Figure 8.1a)", 5.0, 2e6, 9.0, 1e8)
     FIG_8_1B = (StressType.NORMAL, "Non-welded details, sharp notch effect (Figure 8.1b)", 3.0, 2e6, 5.0, 1e8)
     FIG_8_2A = (StressType.NORMAL, "Welded details, detail category 71 and above (Figure 8.2a)", 3.0, 5e6, 5.0, 1e8)
     FIG_8_2B = (StressType.NORMAL, "Welded details, detail category below 71 (Figure 8.2b)", 3.0, 1e7, 5.0, 1e8)
-    FIG_8_3 = (StressType.NORMAL, "Lattice girder joints of hollow sections, Table 10.8 (Figure 8.3)", 5.0, 1e7, 9.0, 1e8)
+    FIG_8_3 = (
+        StressType.NORMAL,
+        "Welded joints of structural hollow sections, Table 10.8 and Table 10.7 details 6 (partly) and 7 (Figure 8.3)",
+        5.0,
+        1e7,
+        9.0,
+        1e8,
+    )
     FIG_8_4 = (StressType.SHEAR, "Constructional details subject to shear stress (Figure 8.4)", 5.0, 1e8, None, 1e8)
 
     def __init__(
@@ -293,6 +312,12 @@ class Fig8NumberOfCycles(Formula):
     amplitude curve (curve a) is used: the second branch does not apply and any [$\Delta\sigma_R < \Delta\sigma_D$] gives
     infinite life, see :class:`Fig8ConstantAmplitudeFatigueLimit`. For the shear curve (Figure 8.4) both give the same
     result, since [$\Delta\tau_D = \Delta\tau_L$].
+
+    This is also the design value of endurance [$N_{Rd}$] of Annex A.4.1, formulas (A.2) - (A.5), including the
+    stress ranges that may be neglected (A.4.1(2), (4) and (6)): enter the detail category divided by the partial
+    factor, [$\Delta\sigma_C / \gamma_{Mf}$], as ``delta_sigma_c`` and the design stress range [$\Delta\sigma_{Ed}$]
+    as ``delta_sigma_r``. Because [$\Delta\sigma_D$] and [$\Delta\sigma_L$] scale with [$\Delta\sigma_C$], they are
+    divided by [$\gamma_{Mf}$] as well.
     """
 
     label = "Figures 8.1-8.4 (number of cycles)"
@@ -548,7 +573,7 @@ def _stress_range_latex(branch: _StressRangeBranch, symbol: str, out_subscript: 
         result=f"{result:.{n}f}",
         equation=rf"{symbol}_{{{ref}}} \left( \frac{{N_{{{ref}}}}}{{{branch.target_symbol}}} \right)^{{1 / m_{{{_SLOPE_SUBSCRIPT[ref]}}}}}",
         numeric_equation=(
-            rf"{branch.delta_sigma_ref:.{n}f} \left( \frac{{{latex_scientific(branch.n_ref)}}}{{{latex_scientific(branch.target_n)}}} \right)"
+            rf"{branch.delta_sigma_ref:.{n}f} \left( \frac{{{latex_scientific(branch.n_ref)}}}{{{latex_scientific(branch.target_n, n=None)}}} \right)"
             rf"^{{1 / {branch.m:g}}}"
         ),
         comparison_operator_label="=",

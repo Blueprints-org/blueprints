@@ -80,3 +80,16 @@ def test_latex_scientific(value: float, expected: str) -> None:
 def test_latex_scientific_with_a_wider_mantissa() -> None:
     """Test the latex_scientific function with more decimals than the default."""
     assert latex_scientific(1.25e6, n=2) == r"1.25 \cdot 10^{6}"
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (1234567, r"1.234567 \cdot 10^{6}"),
+        (2e6, r"2.0 \cdot 10^{6}"),
+        (0.1 + 0.2, r"3.0 \cdot 10^{-1}"),
+    ],
+)
+def test_latex_scientific_exact_mantissa(value: float, expected: str) -> None:
+    """Test that n=None keeps every significant decimal, without floating point noise."""
+    assert latex_scientific(value, n=None) == expected

@@ -559,7 +559,7 @@ def _stress_range_latex(branch: _StressRangeBranch, symbol: str, out_subscript: 
         result=f"{result:.{n}f}",
         equation=rf"{symbol}_{{{ref}}} \left( \frac{{N_{{{ref}}}}}{{{branch.target_symbol}}} \right)^{{1 / m}}",
         numeric_equation=(
-            rf"{branch.delta_sigma_ref:.{n}f} \left( \frac{{{latex_scientific(branch.n_ref)}}}{{{latex_scientific(branch.target_n)}}} \right)"
+            rf"{branch.delta_sigma_ref:.{n}f} \left( \frac{{{latex_scientific(branch.n_ref)}}}{{{latex_scientific(branch.target_n, n=None)}}} \right)"
             rf"^{{1 / {branch.m:g}}}"
         ),
         comparison_operator_label="=",

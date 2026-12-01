@@ -511,7 +511,10 @@ class TestConstantAmplitudeLoading:
     def test_number_of_cycles_at_constant_amplitude_fatigue_limit(self) -> None:
         """At Δσ_D itself the first branch still governs, so N_R = N_D."""
         n_r = Fig7NumberOfCycles(
-            delta_sigma_r=117.88901, delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_7_1, loading=LoadingType.CONSTANT_AMPLITUDE
+            delta_sigma_r=float(Fig7ConstantAmplitudeFatigueLimit(delta_sigma_c=160.0, curve=FatigueStrengthCurve.FIG_7_1)),
+            delta_sigma_c=160.0,
+            curve=FatigueStrengthCurve.FIG_7_1,
+            loading=LoadingType.CONSTANT_AMPLITUDE,
         )
 
         assert float(n_r) == pytest.approx(expected=5e6, rel=1e-5)
