@@ -630,7 +630,7 @@ class Table5Dot2MaximumWidthToThicknessRatio(AggregatedComparisonFormula):
     # Taking the parameters of the code formula instead of the base signature is the documented purpose
     # of _define_aggregation, so the deviation is intentional.
     @classmethod
-    def _define_aggregation(  # ty: ignore[invalid-method-override]
+    def _define_aggregation(  # ty: ignore[incompatible-method-override]
         cls,
         cross_section_class: CrossSectionClass | int,
         part: Table5Dot2CompressionPart,

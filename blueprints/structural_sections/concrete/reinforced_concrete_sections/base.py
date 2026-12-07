@@ -196,8 +196,8 @@ class ReinforcedCrossSection(ABC):
             Additional keyword arguments for the callable line. If line is not a callable, these arguments are ignored.
 
         """
-        # check if the line is a callable and wrap it with the given arguments
-        if callable(line):
+        # wrap a callable line with the given arguments
+        if not isinstance(line, LineString):
             line = partial(line, *args, **kwargs)
 
         # add the reinforcement configuration to the list
