@@ -221,3 +221,40 @@ def latex_replace_symbols(template: str, replacements: dict[str, str], unique_sy
         _filled_latex_string = _filled_latex_string.replace(symbol, replacement)
 
     return _filled_latex_string
+
+
+def latex_scientific(value: float, n: int | None = 1) -> str:
+    r"""Format a number in LaTeX scientific notation.
+
+    Keeps numbers that span several orders of magnitude legible, e.g. ``2.0 \cdot 10^{6}`` instead
+    of ``2000000``.
+
+    Examples
+    --------
+    >>> latex_scientific(2e6)
+    '2.0 \\cdot 10^{6}'
+    >>> latex_scientific(1e-3)
+    '1.0 \\cdot 10^{-3}'
+    >>> latex_scientific(1234567, n=None)
+    '1.234567 \\cdot 10^{6}'
+
+    Parameters
+    ----------
+    value : float
+        The number to format.
+    n : int | None
+        Number of decimals of the mantissa, 1 by default. ``None`` shows as many decimals as the value needs to be
+        exact, with at least one, so that a calculation can be repeated from the rendered numbers.
+
+    Returns
+    -------
+    str
+        The value as a LaTeX string, e.g. ``2.0 \cdot 10^{6}``.
+    """
+    if n is None:
+        mantissa, exponent = f"{value:.15e}".split("e")
+        mantissa = mantissa.rstrip("0")
+        mantissa += "0" if mantissa.endswith(".") else ""
+    else:
+        mantissa, exponent = f"{value:.{n}e}".split("e")
+    return rf"{mantissa} \cdot 10^{{{int(exponent)}}}"
