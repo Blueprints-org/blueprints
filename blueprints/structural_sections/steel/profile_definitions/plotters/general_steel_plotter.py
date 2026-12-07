@@ -5,6 +5,7 @@ from matplotlib import patches as mplpatches
 from matplotlib.patches import Polygon as MplPolygon
 from shapely.geometry import Point
 
+from blueprints.structural_sections._coordinate_wrappers._coordinate_warning import suppress_coordinate_system_warning
 from blueprints.structural_sections._profile import Profile
 
 # Define color
@@ -64,9 +65,12 @@ def plot_shapes(
 
     if include_moment_of_inertia:
         profile_section_properties = profile.section_properties(plastic=False, warping=False)
+        with suppress_coordinate_system_warning():
+            iyy_c = profile_section_properties.iyy_c
+            izz_c = profile_section_properties.izz_c
         legend_text += f"""
-    Moment of inertia about x: {profile_section_properties.ixx_c:.0f} mm⁴
-    Moment of inertia about y: {profile_section_properties.iyy_c:.0f} mm⁴
+    Moment of inertia about y: {iyy_c:.0f} mm⁴
+    Moment of inertia about z: {izz_c:.0f} mm⁴
     """
 
     # Get the boundaries of the plot

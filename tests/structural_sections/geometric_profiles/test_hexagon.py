@@ -3,6 +3,7 @@
 import numpy as np
 import pytest
 
+from blueprints.structural_sections import CoordinateSystemWarning
 from blueprints.structural_sections.geometric_profiles.hexagon import HexagonalProfile
 
 
@@ -53,7 +54,8 @@ class TestHexagonalProfile:
 
     def test_parameters_as_dict(self, hexagonal_profile: HexagonalProfile) -> None:
         """Test the parameters_as_dict method of the HexagonalProfile class."""
-        params = hexagonal_profile.section_properties().asdict()
+        with pytest.warns(CoordinateSystemWarning):
+            params = hexagonal_profile.section_properties().asdict()
         assert params
 
     def test_no_plotter_defined(self, hexagonal_profile: HexagonalProfile) -> None:
