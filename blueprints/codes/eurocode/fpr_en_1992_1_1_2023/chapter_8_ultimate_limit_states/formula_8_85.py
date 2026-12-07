@@ -186,7 +186,7 @@ class Form8Dot85CheckCotangentCompressionFieldTorsion(AggregatedComparisonFormul
         self.theta_min = theta_min
 
     @classmethod
-    def _define_aggregation(  # ty: ignore[invalid-method-override]
+    def _define_aggregation(  # ty: ignore[incompatible-method-override]
         cls, theta: DEG, theta_min: DEG
     ) -> tuple[Callable[[Iterable[bool]], bool], Sequence[ComparisonFormula]]:
         """Translates the arguments of this formula into the two halves of the printed range that the base class evaluates."""
