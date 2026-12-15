@@ -11,6 +11,7 @@ from blueprints.codes.eurocode.en_1993_1_1_2005.chapter_6_ultimate_limit_state i
     formula_6_14,
 )
 from blueprints.codes.formula import Formula
+from blueprints.structural_sections._coordinate_wrappers._coordinate_warning import suppress_coordinate_system_warning
 from blueprints.structural_sections.steel.steel_cross_section import SteelCrossSection
 from blueprints.type_alias import DIMENSIONLESS, KNM
 from blueprints.unit_conversion import KNM_TO_NMM
@@ -101,10 +102,9 @@ class CheckStrengthBendingClass12:
             The calculated plastic bending resistance.
 
         """
-        # For bending about y, the relevant section modulus is sxx; for bending about z, it is syy.
-        # This is because of the orientation of the axes defined in Blueprints vs. SectionProperties.
         props = self.steel_cross_section.profile.section_properties()
-        w = float(props.sxx or 0) if self.axis.lower() == "my" else float(props.syy or 0)
+        with suppress_coordinate_system_warning():
+            w = float(props.syy or 0) if self.axis.lower() == "my" else float(props.szz or 0)
 
         f_y = self.steel_cross_section.yield_strength
         return formula_6_13.Form6Dot13MCRdClass1And2(w_pl=w, f_y=f_y, gamma_m0=self.gamma_m0)
@@ -261,17 +261,16 @@ class CheckStrengthBendingClass3:
             The calculated elastic bending resistance.
 
         """
-        # For bending about y, the relevant section modulus is zxx; for bending about z, it is zyy.
-        # This is because of the orientation of the axes defined in Blueprints vs. SectionProperties.
         props = self.steel_cross_section.profile.section_properties()
-        if self.axis.lower() == "my":
-            if props.zxx_plus is None or props.zxx_minus is None:
-                raise ValueError("Section properties zxx_plus and zxx_minus must not be None")
-            w = min(float(props.zxx_plus), float(props.zxx_minus))
-        else:
-            if props.zyy_plus is None or props.zyy_minus is None:
-                raise ValueError("Section properties zyy_plus and zyy_minus must not be None")
-            w = min(float(props.zyy_plus), float(props.zyy_minus))
+        with suppress_coordinate_system_warning():
+            if self.axis.lower() == "my":
+                if props.zyy_plus is None or props.zyy_minus is None:
+                    raise ValueError("Section properties zyy_plus and zyy_minus must not be None")
+                w = min(float(props.zyy_plus), float(props.zyy_minus))
+            else:
+                if props.zzz_plus is None or props.zzz_minus is None:
+                    raise ValueError("Section properties zzz_plus and zzz_minus must not be None")
+                w = min(float(props.zzz_plus), float(props.zzz_minus))
 
         f_y = self.steel_cross_section.yield_strength
         return formula_6_14.Form6Dot14MCRdClass3(w_el_min=w, f_y=f_y, gamma_m0=self.gamma_m0)

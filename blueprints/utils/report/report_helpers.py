@@ -6,6 +6,7 @@ from typing import Any, Optional
 from blueprints.checks.check_protocol import CheckProtocol
 from blueprints.checks.check_result import CheckResult
 from blueprints.saf.results.result_internal_force_1d import ResultInternalForce1D
+from blueprints.structural_sections._coordinate_wrappers._coordinate_warning import suppress_coordinate_system_warning
 from blueprints.structural_sections.steel.steel_cross_section import SteelCrossSection
 from blueprints.utils.report import Report
 
@@ -102,26 +103,26 @@ def add_section_properties(
         List of property names to include (default is ("area",)).
     """
     # Mini dictionary of common property labels used in section reports
-    # please note: sectionproperties uses x-y coordinates, while Blueprints y-z as in structural analysis
+    # property names follow SectionPropertiesYZ (Blueprints y-z coordinate system)
     property_labels = {
         # mm^2
         "area": "Area $A$ in $mm^{2}$",
-        "a_sx": "Shear area $A_{sy}$ in $mm^{2}$",
-        "a_sy": "Shear area $A_{sz}$ in $mm^{2}$",
+        "a_sy": "Shear area $A_{sy}$ in $mm^{2}$",
+        "a_sz": "Shear area $A_{sz}$ in $mm^{2}$",
         # mm
         "perimeter": "Perimeter $P$ in $mm$",
         # kg/m
         "mass": "Mass $W$ in $kg/m$",
         # mm^3
-        "zxx_plus": "Section modulus $W_{y,el+}$ in $mm^{3}$",
-        "zxx_minus": "Section modulus $W_{y,el-}$ in $mm^{3}$",
-        "zyy_plus": "Section modulus $W_{z,el+}$ in $mm^{3}$",
-        "zyy_minus": "Section modulus $W_{z,el-}$ in $mm^{3}$",
-        "sxx": "Plastic section modulus $W_{y,pl}$ in $mm^{3}$",
-        "syy": "Plastic section modulus $W_{z,pl}$ in $mm^{3}$",
+        "zyy_plus": "Section modulus $W_{y,el+}$ in $mm^{3}$",
+        "zyy_minus": "Section modulus $W_{y,el-}$ in $mm^{3}$",
+        "zzz_plus": "Section modulus $W_{z,el+}$ in $mm^{3}$",
+        "zzz_minus": "Section modulus $W_{z,el-}$ in $mm^{3}$",
+        "syy": "Plastic section modulus $W_{y,pl}$ in $mm^{3}$",
+        "szz": "Plastic section modulus $W_{z,pl}$ in $mm^{3}$",
         # mm^4
-        "ixx_c": "Second moment of area $I_{y}$ in $mm^{4}$",
-        "iyy_c": "Second moment of area $I_{z}$ in $mm^{4}$",
+        "iyy_c": "Second moment of area $I_{y}$ in $mm^{4}$",
+        "izz_c": "Second moment of area $I_{z}$ in $mm^{4}$",
         "j": "Torsion constant $I_{T}$ in $mm^{4}$",
     }
 
@@ -130,8 +131,9 @@ def add_section_properties(
     if profile is not None:
         rows.append(["Profile", str(getattr(profile, "name", profile))])
     for prop in properties:
-        label = property_labels[prop] if property_labels and prop in property_labels else prop.capitalize()
-        value = getattr(section_properties, prop, None)
+        label = property_labels.get(prop, prop.capitalize())
+        with suppress_coordinate_system_warning():
+            value = getattr(section_properties, prop, None)
         if value is None:
             rows.append([label, "Not calculated"])
         else:
