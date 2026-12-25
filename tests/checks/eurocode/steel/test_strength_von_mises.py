@@ -10,7 +10,7 @@ from blueprints.validations import LessOrEqualToZeroError
 class TestCheckStrengthVonMises:
     """Tests for CheckStrengthVonMises."""
 
-    def test_result_none(self, heb_steel_cross_section: SteelCrossSection) -> None:
+    def test_result_no_internal_forces(self, heb_steel_cross_section: SteelCrossSection) -> None:
         """Test result() returns True for no internal forces."""
         calc = CheckStrengthVonMises(heb_steel_cross_section, n=0, v_y=0, v_z=0, m_x=0, m_y=0, m_z=0, gamma_m0=1.0)
         result = calc.result()
@@ -98,28 +98,48 @@ class TestCheckStrengthVonMises:
         assert pytest.approx(result.factor_of_safety, 0.005) == 1 / 1.01
 
     def test_result_shear_vy_ok(self, heb_steel_cross_section: SteelCrossSection) -> None:
-        """Test result() for ok shear force in y-direction."""
+        """Test result() for ok shear force in y-direction.
+
+        In this test, the shear force is slightly below the allowable value.
+        The allowable value has been calculated based on the cross-section properties and material strength,
+        using the default mesh settings for the finite element analysis in the Blueprints library.
+        """
         v_y = 1405 * 0.99
         calc = CheckStrengthVonMises(heb_steel_cross_section, v_y=v_y, gamma_m0=1.0)
         result = calc.result()
         assert result.is_ok is True
 
     def test_result_shear_vy_not_ok(self, heb_steel_cross_section: SteelCrossSection) -> None:
-        """Test result() for not ok shear force in y-direction."""
+        """Test result() for not ok shear force in y-direction.
+
+        In this test, the shear force is slightly above the allowable value.
+        The allowable value has been calculated based on the cross-section properties and material strength,
+        using the default mesh settings for the finite element analysis in the Blueprints library.
+        """
         v_y = 1405 * 1.01
         calc = CheckStrengthVonMises(heb_steel_cross_section, v_y=v_y, gamma_m0=1.0)
         result = calc.result()
         assert result.is_ok is False
 
     def test_result_shear_vz_ok(self, heb_steel_cross_section: SteelCrossSection) -> None:
-        """Test result() for ok shear force in z-direction."""
+        """Test result() for ok shear force in z-direction.
+
+        In this test, the shear force is slightly below the allowable value.
+        The allowable value has been calculated based on the cross-section properties and material strength,
+        using the default mesh settings for the finite element analysis in the Blueprints library.
+        """
         v_z = 607 * 0.99
         calc = CheckStrengthVonMises(heb_steel_cross_section, v_z=v_z, gamma_m0=1.0)
         result = calc.result()
         assert result.is_ok is True
 
     def test_result_shear_vz_not_ok(self, heb_steel_cross_section: SteelCrossSection) -> None:
-        """Test result() for not ok shear force in z-direction."""
+        """Test result() for not ok shear force in z-direction.
+
+        In this test, the shear force is slightly above the allowable value.
+        The allowable value has been calculated based on the cross-section properties and material strength,
+        using the default mesh settings for the finite element analysis in the Blueprints library.
+        """
         v_z = 607 * 1.01
         calc = CheckStrengthVonMises(heb_steel_cross_section, v_z=v_z, gamma_m0=1.0)
         result = calc.result()
