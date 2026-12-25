@@ -83,7 +83,25 @@ class CheckStrengthStVenantTorsionClass1234:
         return float(np.max(np.abs(unit_sig_zxy)))
 
     def torsional_resistance(self) -> float:
-        """Calculate the torsional resistance of the steel cross-section (EN 1993-1-1:2005 art. 6.2.7).
+        r"""Calculate the torsional resistance of the steel cross-section.
+
+        EN 1993-1-1:2005 art. 6.2.7(1) only requires that [$T_{Ed} \leq T_{Rd}$] (Formula (6.23), see
+        ``torsional_strength_unity_check``); the article itself does not give a closed-form expression for [$T_{Rd}$],
+        since the torsional (St. Venant) shear stress distribution depends on the shape of the cross-section.
+        [$T_{Rd}$] is therefore not taken directly from a single article, but derived here from two other facts:
+
+        1. For linear-elastic St. Venant torsion, the shear stress distribution scales linearly with the applied
+           torsional moment. ``unit_torsional_shear_stress`` gives the maximum shear stress caused by a unit torsional
+           moment of 1 kNm, so the maximum shear stress for an arbitrary torsional moment [$T$] equals
+           [$T \cdot \text{unit\_torsional\_shear\_stress}$].
+        2. For a cross-section subjected to shear stress only (i.e. without coexisting normal stresses), the elastic
+           verification with the yield criterion of art. 6.2.1(5), Formula (6.1), reduces to the admissible shear
+           stress [$\tau_{Ed} \leq f_y / (\gamma_{M0} \sqrt{3})$].
+
+        Setting the maximum shear stress from (1) equal to the admissible shear stress from (2), and solving for the
+        torsional moment, gives the torsional resistance used here:
+
+        [$T_{Rd} = \dfrac{f_y / (\gamma_{M0} \sqrt{3})}{\text{unit\_torsional\_shear\_stress}}$]
 
         Returns
         -------

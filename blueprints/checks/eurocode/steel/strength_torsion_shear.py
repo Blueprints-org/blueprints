@@ -23,6 +23,12 @@ from blueprints.utils.report import Report
 class CheckStrengthTorsionShearClass12:
     """Class to perform torsion resistance check with extra shear force for cross section 1 and 2 (Eurocode 3), using St. Venant torsion.
 
+    Note
+    ----
+    EN 1993-1-1:2005 does not explicitly restrict this check to cross-section classes 1 and 2. The restriction is implied: the check relies
+    on the plastic shear resistance (Formula (6.26)), and the use of plastic cross-sectional resistances is only permitted for classes
+    1 and 2 (EN 1993-1-1:2005 art. 6.2.1(9)). Classes 3 and 4 must instead use elastic theory, see `CheckStrengthTorsionShearClass34`.
+
     Coordinate System:
 
         z (vertical, usually strong axis)
@@ -118,7 +124,7 @@ class CheckStrengthTorsionShearClass12:
         )
         return shear_calculation.shear_area()
 
-    def raw_shear_resistance(self) -> Formula:
+    def plastic_shear_resistance(self) -> Formula:
         """Calculate the plastic shear resistance without torsion.
 
         Returns
@@ -142,7 +148,7 @@ class CheckStrengthTorsionShearClass12:
         Formula
             The calculated combined resistance formula.
         """
-        v_pl_rd = self.raw_shear_resistance()
+        v_pl_rd = self.plastic_shear_resistance()
         unit_max_sig_zxy = self.unit_torsional_shear_stress()
         tau_t_ed = abs(self.m_x) * unit_max_sig_zxy
 
@@ -218,7 +224,7 @@ class CheckStrengthTorsionShearClass12:
         # shear area and resistance (without torsion)
         report.add_paragraph("The shear area and resistance (without torsion) are calculated as follows:")
         report.add_formula(self.shear_area(), n=n, split_after=[(2, "="), (7, "+"), (3, "=")])
-        report.add_formula(self.raw_shear_resistance(), n=n)
+        report.add_formula(self.plastic_shear_resistance(), n=n)
         report.add_newline(n=2)
 
         # combined torsion and shear resistance
@@ -242,6 +248,13 @@ class CheckStrengthTorsionShearClass12:
 @dataclass(frozen=True)
 class CheckStrengthTorsionShearClass34:
     """Class to perform torsion resistance check with extra shear force for cross section class 3 and 4 (Eurocode 3), using St. Venant torsion.
+
+    Note
+    ----
+    EN 1993-1-1:2005 does not explicitly restrict this check to cross-section classes 3 and 4. The restriction is implied: unlike
+    `CheckStrengthTorsionShearClass12`, this check uses elastic theory (Formula (6.19)) instead of plastic cross-sectional resistances,
+    because plastic resistances are only permitted for classes 1 and 2 (EN 1993-1-1:2005 art. 6.2.1(9)). Classes 3 and 4, which cannot
+    reach their full plastic resistance, must therefore use this elastic check.
 
     Coordinate System:
 
