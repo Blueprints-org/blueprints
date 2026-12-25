@@ -9,7 +9,7 @@ from blueprints.structural_sections.steel.steel_cross_section import SteelCrossS
 class TestCheckStrengthBendingClass12:
     """Tests for CheckStrengthBendingClass12."""
 
-    def test_result_none(self, heb_steel_cross_section: SteelCrossSection) -> None:
+    def test_result_no_bending(self, heb_steel_cross_section: SteelCrossSection) -> None:
         """Test result() returns True for no bending moment."""
         calc = CheckStrengthBendingClass12(heb_steel_cross_section, 0, axis="My")
         result = calc.result()
@@ -88,13 +88,13 @@ class TestCheckStrengthBendingClass12:
         calc = CheckStrengthBendingClass12(heb_steel_cross_section, m, gamma_m0=1.0)
         docs = calc.source_docs()
         assert isinstance(docs, list)
-        assert len(docs) == 1
+        assert docs == ["EN 1993-1-1:2005"]
 
 
 class TestCheckStrengthBendingClass3:
     """Tests for CheckStrengthBendingClass3."""
 
-    def test_result_none(self, heb_steel_cross_section: SteelCrossSection) -> None:
+    def test_result_no_bending(self, heb_steel_cross_section: SteelCrossSection) -> None:
         """Test result() returns True for no bending moment."""
         calc = CheckStrengthBendingClass3(heb_steel_cross_section, 0, axis="My")
         result = calc.result()
@@ -173,7 +173,7 @@ class TestCheckStrengthBendingClass3:
         calc = CheckStrengthBendingClass3(heb_steel_cross_section, m, gamma_m0=1.0)
         docs = calc.source_docs()
         assert isinstance(docs, list)
-        assert len(docs) == 1
+        assert docs == ["EN 1993-1-1:2005"]
 
     def test_missing_section_properties(self, heb_steel_cross_section: SteelCrossSection) -> None:
         """Test that ValueError is raised when section properties are None."""

@@ -10,7 +10,7 @@ from blueprints.validations import NegativeValueError
 class TestCheckStrengthTensionClass1234:
     """Tests for CheckStrengthTensionClass1234."""
 
-    def test_result_none(self, heb_steel_cross_section: SteelCrossSection) -> None:
+    def test_result_no_tension(self, heb_steel_cross_section: SteelCrossSection) -> None:
         """Test result() returns True for no normal force."""
         n = 0
 
@@ -63,4 +63,4 @@ class TestCheckStrengthTensionClass1234:
         calc = CheckStrengthTensionClass1234(heb_steel_cross_section, n, gamma_m0=1.0)
         docs = calc.source_docs()
         assert isinstance(docs, list)
-        assert len(docs) == 1
+        assert docs == ["EN 1993-1-1:2005"]
