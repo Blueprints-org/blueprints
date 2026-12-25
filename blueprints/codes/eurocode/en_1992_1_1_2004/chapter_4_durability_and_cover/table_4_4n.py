@@ -49,10 +49,9 @@ class Table4Dot4nMinimumCoverDurabilityReinforcementSteel(Formula):
         if structural_class < 1 or structural_class > 6:
             raise ValueError("Structural class must be between 1 and 6.")
 
-        if exposure_classes.chloride.value in [
-            "XD3",
-            "XD2",
-        ] or exposure_classes.chloride_seawater.value in ["XS2", "XS3"]:
+        if exposure_classes.chloride.value == "XD3" or exposure_classes.chloride_seawater.value == "XS3":
+            calculated_cover = 25 + structural_class * 5
+        elif exposure_classes.chloride.value == "XD2" or exposure_classes.chloride_seawater.value == "XS2":
             calculated_cover = 20 + structural_class * 5
         elif exposure_classes.chloride.value == "XD1" or exposure_classes.chloride_seawater.value == "XS1":
             calculated_cover = 15 + structural_class * 5

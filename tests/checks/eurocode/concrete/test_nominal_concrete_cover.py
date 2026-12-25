@@ -110,7 +110,7 @@ class TestNominalConcreteCover:
                 CastingSurface.DIRECTLY_AGAINST_SOIL,
                 False,
                 AbrasionClass.XM2,
-                105,
+                110,
             ),
         ],
     )
