@@ -6,4 +6,4 @@ This section contains additional examples that demonstrate various features and 
 
 ### Concrete Design
 
-- **[Nominal Concrete Cover](nominal_concrete_cover.ipynb)** - Learn how to calculate the required concrete cover for reinforcement based on exposure conditions, concrete class, and structural requirements according to Eurocode standards.
+- **[Nominal Concrete Cover](nominal_concrete_cover.md)** - Learn how to calculate the required concrete cover for reinforcement based on exposure conditions, concrete class, and structural requirements according to Eurocode standards.

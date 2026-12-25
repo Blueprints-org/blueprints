@@ -8,9 +8,9 @@
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/_overrides/assets/images/blueprints_banner.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/_overrides/assets/images/blueprints_banner.png">
-  <img alt="blueprints banner" src="docs/_overrides/assets/images/blueprints_banner.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Blueprints-org/blueprints/main/docs/_overrides/assets/images/blueprints_banner.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Blueprints-org/blueprints/main/docs/_overrides/assets/images/blueprints_banner.png">
+  <img alt="blueprints banner" src="https://raw.githubusercontent.com/Blueprints-org/blueprints/main/docs/_overrides/assets/images/blueprints_banner.png">
 </picture>
 
 ---
@@ -36,7 +36,7 @@ Stop coding civil engineering logic from scratch, ditch Excel, and start collabo
 
 Want to get started quickly? Check out our [Quick Start Guide](https://blueprints.readthedocs.io/en/latest/getting_started/quick_start/) or our [full documentation](https://blueprints.readthedocs.io).
 
-Blueprints is free and open source software. Distributed under the terms of the [MIT license](LICENSE).
+Blueprints is free and open source software. Distributed under the terms of the [MIT license](https://github.com/Blueprints-org/blueprints/blob/main/LICENSE).
 
 ## Installation
 
@@ -77,4 +77,4 @@ Alternatively you can get support on the [discussions](https://github.com/orgs/B
 
 ## Disclaimer
 
-Users are responsible for verifying results and ensuring compliance with applicable codes and regulations. See our full [disclaimer](DISCLAIMER.md) for details.
+Users are responsible for verifying results and ensuring compliance with applicable codes and regulations. See our full [disclaimer](https://github.com/Blueprints-org/blueprints/blob/main/DISCLAIMER.md) for details.

@@ -36,6 +36,7 @@ uv sync --group cli
         ["blueprints", "--help"],
         capture_output=True,
         text=True,
+        encoding="utf-8",
         env={**os.environ, "COLUMNS": "80", "FORCE_COLOR": "1"},
     )
     print(result.stdout)

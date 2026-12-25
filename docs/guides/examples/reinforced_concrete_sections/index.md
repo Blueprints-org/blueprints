@@ -19,13 +19,13 @@ Reinforced concrete cross sections are fundamental elements in structural engine
 
 ### Circular Cross Sections
 
-- **[Standard Circular Section](circular_reinforced_concrete_cross_section.ipynb)** - Basic circular reinforced concrete section with standard reinforcement patterns
-- **[Custom Circular Section](circular_custom_reinforced_concrete_cross_section.ipynb)** - Advanced circular section with custom reinforcement arrangements
+- **[Standard Circular Section](circular_reinforced_concrete_cross_section.md)** - Basic circular reinforced concrete section with standard reinforcement patterns
+- **[Custom Circular Section](circular_custom_reinforced_concrete_cross_section.md)** - Advanced circular section with custom reinforcement arrangements
 
 ### Rectangular Cross Sections
 
-- **[Standard Rectangular Section](rectangular_reinforced_concrete_cross_section.ipynb)** - Basic rectangular reinforced concrete section with standard reinforcement
-- **[Custom Rectangular Section](rectangular_custom_reinforced_concrete_cross_section.ipynb)** - Advanced rectangular section with custom reinforcement layouts
+- **[Standard Rectangular Section](rectangular_reinforced_concrete_cross_section.md)** - Basic rectangular reinforced concrete section with standard reinforcement
+- **[Custom Rectangular Section](rectangular_custom_reinforced_concrete_cross_section.md)** - Advanced rectangular section with custom reinforcement layouts
 
 ## Design Workflow
 

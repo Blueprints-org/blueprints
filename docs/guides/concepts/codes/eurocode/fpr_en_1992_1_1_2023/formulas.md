@@ -165,15 +165,15 @@ Total of 602 formulas present.
 |     8.101      | :heavy_check_mark: |         | Form8Dot101FactorKN                                                |
 |     8.102      | :heavy_check_mark: |         | Form8Dot102CoefficientAccountingForAxialForcesTwoDirections        |
 |     8.103      | :heavy_check_mark: |         | Form8Dot103FactorKNEccentricTendons                                |
-|     8.104      |        :x:         |         |                                                                    |
-|     8.105      |        :x:         |         |                                                                    |
-|     8.106      |        :x:         |         |                                                                    |
-|     8.107      |        :x:         |         |                                                                    |
+|     8.104      | :heavy_check_mark: |         | Form8Dot104PunchingShearStressResistanceWithShearReinforcement     |
+|     8.105      | :heavy_check_mark: |         | Form8Dot105StrengthReductionCoefficientForPunchingShearResistance  |
+|     8.106      | :heavy_check_mark: |         | Form8Dot106StrengthReductionCoefficientForShearReinforcement       |
+|     8.107      | :heavy_check_mark: |         | Form8Dot107ShearReinforcementRatioAtControlPerimeter               |
 |     8.108      | :heavy_check_mark: |         | Form8Dot108ShearResistingEffectiveDepthOuterShearReinforcement     |
 |     8.109      | :heavy_check_mark: |         | Form8Dot109MaximumPunchingShearResistance                          |
 |     8.110      | :heavy_check_mark: |         | Form8Dot110To111CoefficientForPunchingShearReinforcingSystem       |
 |     8.111      | :heavy_check_mark: |         | Form8Dot110To111CoefficientForPunchingShearReinforcingSystem       |
-|     8.112      |        :x:         |         |                                                                    |
+|     8.112      | :heavy_check_mark: |         | Form8Dot112OuterControlPerimeterWithoutShearReinforcement          |
 |     8.113      | :heavy_check_mark: |         | Form8Dot113CompressiveStressInStrutOrCompressionField              |
 |     8.114      | :heavy_check_mark: |         | Form8Dot114CheckCompressiveStressInStrutOrCompressionField         |
 |     8.115      | :heavy_check_mark: |         | Form8Dot115To118StrengthReductionFactorCompressionFieldOrStrut     |

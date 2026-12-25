@@ -91,13 +91,14 @@ import matplotlib.pyplot as plt  # markdown-exec: hide
 buffer = StringIO()  # markdown-exec: hide
 plt.savefig(buffer, format="svg")  # markdown-exec: hide
 print(buffer.getvalue())  # markdown-exec: hide
+plt.close("all")  # markdown-exec: hide
 ```
 ## Next Steps
 
 Now that you've seen the basics, you can:
 
-- **Explore the [API Reference](../API reference/)** - Detailed documentation of all available functionality
-- **Check out [Examples](../guides/examples/)** - More complex, real-world scenarios
+- **Explore the [API Reference](../API reference/index.md)** - Detailed documentation of all available functionality
+- **Check out [Examples](../guides/examples/index.md)** - More complex, real-world scenarios
 - **Read about [Library Organization](../guides/concepts/library_organization.md)** - Understand why Blueprints is structured the way it is
 - **Join the [Discord community](https://discord.gg/hBZBqegEzA)** - Ask questions and connect with other engineers
 

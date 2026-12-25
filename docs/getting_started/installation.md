@@ -35,12 +35,12 @@ To install a specific version of Blueprints:
 
 === "pip"
     ```bash
-    pip install blue-prints==0.5.2
+    pip install blue-prints==0.8.0
     ```
 
 === "uv"
     ```bash
-    uv add blue-prints==0.5.2
+    uv add blue-prints==0.8.0
     ```
 
 !!! tip
@@ -96,8 +96,8 @@ python --version
 Now that you have Blueprints installed, you can:
 
 - Check out the [Quick Start Guide](quick_start.md) to begin using Blueprints
-- Explore the [API Reference](../API reference/) for detailed documentation
-- Browse [Examples](../guides/examples/) to see Blueprints in action
+- Explore the [API Reference](../API reference/index.md) for detailed documentation
+- Browse [Examples](../guides/examples/index.md) to see Blueprints in action
 
 ## Getting Help
 

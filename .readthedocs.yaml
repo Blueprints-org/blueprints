@@ -20,12 +20,9 @@ build:
        - uv venv "${READTHEDOCS_VIRTUALENV_PATH}"
     install:
        - UV_PROJECT_ENVIRONMENT="${READTHEDOCS_VIRTUALENV_PATH}" uv sync --frozen --group docs
-
-# Build documentation in the "docs/" directory with mkdocs
-mkdocs:
-  configuration: mkdocs.yml
-
-# Optionally build your docs in additional formats such as PDF and ePub
-formats:
-  - pdf
-  - epub
+    build:
+      html:
+        # Zensical has no --site-dir option, so build to the default site/ and copy it over
+        - '"${READTHEDOCS_VIRTUALENV_PATH}/bin/zensical" build'
+        - mkdir -p "${READTHEDOCS_OUTPUT}/html"
+        - cp -r site/. "${READTHEDOCS_OUTPUT}/html/"
