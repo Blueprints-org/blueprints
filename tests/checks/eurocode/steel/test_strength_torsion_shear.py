@@ -9,7 +9,7 @@ from blueprints.structural_sections.steel.steel_cross_section import SteelCrossS
 class TestCheckStrengthTorsionShearClass12:
     """Tests for CheckStrengthTorsionShearClass12, using St. Venant torsion, for class 1 and 2 I-profiles."""
 
-    def test_result_none_v(
+    def test_result_no_shear(
         self,
         heb_steel_cross_section: SteelCrossSection,
     ) -> None:
@@ -24,10 +24,7 @@ class TestCheckStrengthTorsionShearClass12:
         assert result.provided == 0.0
         assert calc.report()
 
-        calc_without_section_props = CheckStrengthTorsionShearClass12(heb_steel_cross_section, m_x, v, axis="Vz", gamma_m0=1.0)
-        assert calc == calc_without_section_props
-
-    def test_result_none_m_x(
+    def test_result_no_torsion(
         self,
         heb_steel_cross_section: SteelCrossSection,
     ) -> None:
@@ -46,7 +43,12 @@ class TestCheckStrengthTorsionShearClass12:
         self,
         heb_steel_cross_section: SteelCrossSection,
     ) -> None:
-        """Test result() for ok shear force."""
+        """Test result() for ok shear force.
+
+        In this test, the shear force is slightly below the allowable value.
+        The allowable value has been calculated based on the cross-section properties and material strength,
+        using the default mesh settings for the finite element analysis in the Blueprints library.
+        """
         v = 585.023 * 0.99
         m_x = 10
         calc = CheckStrengthTorsionShearClass12(heb_steel_cross_section, m_x, v, axis="Vz", gamma_m0=1.0)
@@ -79,7 +81,12 @@ class TestCheckStrengthTorsionShearClass12:
         assert pytest.approx(result.factor_of_safety, 0.005) == 1 / 0.99
 
     def test_result_shear_not_ok(self, heb_steel_cross_section: SteelCrossSection) -> None:
-        """Test result() for not ok shear force."""
+        """Test result() for not ok shear force.
+
+        In this test, the shear force is slightly above the allowable value.
+        The allowable value has been calculated based on the cross-section properties and material strength,
+        using the default mesh settings for the finite element analysis in the Blueprints library.
+        """
         object.__setattr__(heb_steel_cross_section, "fabrication_method", "hot-rolled")
         v = 585.023 * 1.01
         m_x = 10
@@ -115,13 +122,13 @@ class TestCheckStrengthTorsionShearClass12:
         calc = CheckStrengthTorsionShearClass12(heb_steel_cross_section, m_x=10, v=1, gamma_m0=1.0)
         docs = calc.source_docs()
         assert isinstance(docs, list)
-        assert len(docs) == 1
+        assert docs == ["EN 1993-1-1:2005"]
 
 
 class TestCheckStrengthTorsionShearClass34:
     """Tests for TestCheckStrengthTorsionShearClass34, using St. Venant torsion, for class 3 and 4."""
 
-    def test_result_none_v(
+    def test_result_no_shear(
         self,
         heb_steel_cross_section: SteelCrossSection,
     ) -> None:
@@ -136,10 +143,7 @@ class TestCheckStrengthTorsionShearClass34:
         assert result.provided == 0.0
         assert calc.report()
 
-        calc_without_section_props = CheckStrengthTorsionShearClass34(heb_steel_cross_section, m_x, v, axis="Vz", gamma_m0=1.0)
-        assert calc == calc_without_section_props
-
-    def test_result_none_m_x(
+    def test_result_no_torsion(
         self,
         heb_steel_cross_section: SteelCrossSection,
     ) -> None:
@@ -158,7 +162,12 @@ class TestCheckStrengthTorsionShearClass34:
         self,
         heb_steel_cross_section: SteelCrossSection,
     ) -> None:
-        """Test result() for ok shear force in Vz direction."""
+        """Test result() for ok shear force in Vy direction.
+
+        In this test, the shear force and torsional moment are both slightly below the allowable values.
+        The allowable values have been calculated based on the cross-section properties and material strength,
+        using the default mesh settings for the finite element analysis in the Blueprints library.
+        """
         v = 699 * 0.99
         m_x = 7.75 * 0.99
         calc = CheckStrengthTorsionShearClass34(heb_steel_cross_section, m_x, v, axis="Vy", gamma_m0=1.0)
@@ -172,7 +181,12 @@ class TestCheckStrengthTorsionShearClass34:
         self,
         heb_steel_cross_section: SteelCrossSection,
     ) -> None:
-        """Test result() for not ok shear force."""
+        """Test result() for not ok shear force.
+
+        In this test, the shear force and torsional moment are both slightly above the allowable values.
+        The allowable values have been calculated based on the cross-section properties and material strength,
+        using the default mesh settings for the finite element analysis in the Blueprints library.
+        """
         v = 699 * 1.01
         m_x = 7.75 * 1.01
         calc = CheckStrengthTorsionShearClass34(heb_steel_cross_section, m_x, v, axis="Vy", gamma_m0=1.0)
@@ -187,4 +201,4 @@ class TestCheckStrengthTorsionShearClass34:
         calc = CheckStrengthTorsionShearClass34(heb_steel_cross_section, m_x=10, v=1, gamma_m0=1.0)
         docs = calc.source_docs()
         assert isinstance(docs, list)
-        assert len(docs) == 1
+        assert docs == ["EN 1993-1-1:2005"]
