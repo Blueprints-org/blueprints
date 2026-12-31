@@ -285,7 +285,7 @@ class TestForm6Dot18SubCRolledTSectionWelded:
         h = 200.0
 
         formula = Form6Dot18SubCTSectionWelded(tf=tf, tw=tw, h=h)
-        manually_calculated_result = 8000.0  # mm^2
+        manually_calculated_result = 1560.0  # mm^2
 
         assert formula == pytest.approx(expected=manually_calculated_result, rel=1e-4)
 
@@ -308,11 +308,11 @@ class TestForm6Dot18SubCRolledTSectionWelded:
             (
                 "complete",
                 (
-                    r"A_v = t_w \cdot (h \cdot t_f / 2) = "
-                    r"8.000 \cdot (200.000 \cdot 10.000 / 2) = 8000.000 \ mm^2"
+                    r"A_v = t_w \cdot (h - t_f / 2) = "
+                    r"8.000 \cdot (200.000 - 10.000 / 2) = 1560.000 \ mm^2"
                 ),
             ),
-            ("short", r"A_v = 8000.000 \ mm^2"),
+            ("short", r"A_v = 1560.000 \ mm^2"),
         ],
     )
     def test_latex(self, representation: str, expected: str) -> None:
