@@ -334,11 +334,11 @@ class Form6Dot18SubCTSectionWelded(Formula):
         """Evaluates the formula, for more information see the __init__ method."""
         raise_if_negative(tf=tf, tw=tw, h=h)
 
-        return max(0, tw * (h * tf / 2))
+        return max(0, tw * (h - tf / 2))
 
     def latex(self, n: int = 3) -> LatexFormula:
         """Returns LatexFormula object for formula 6.18subc."""
-        _equation: str = r"t_w \cdot (h \cdot t_f / 2)"
+        _equation: str = r"t_w \cdot (h - t_f / 2)"
         _numeric_equation: str = latex_replace_symbols(
             _equation,
             {
