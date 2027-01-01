@@ -44,11 +44,11 @@ class FormEDot5DistanceCentroidAlpha3(Formula):
         # Ensure that the input parameters have valid values
         raise_if_less_or_equal_to_zero(h_2=h_2, h_3=h_3)
 
-        return (h_2 + h_3) / 2 - alpha_2
+        return (h_2 + h_3) / 2 + alpha_2
 
     def latex(self, n: int = 2) -> LatexFormula:
         """Returns LatexFormula object for formula E.5."""
-        eq_i = r"\frac{h_2 + h_3}{2} - \alpha_2"
+        eq_i = r"\frac{h_2 + h_3}{2} + \alpha_2"
 
         repl_symb = {r"h_2": rf"{self.h_2:.{n}f}", r"h_3": rf"{self.h_3:.{n}f}", r"\alpha_2": rf"\left({self.alpha_2:.{n}f}\right)"}
         numeric_eq = latex_replace_symbols(eq_i, repl_symb)
